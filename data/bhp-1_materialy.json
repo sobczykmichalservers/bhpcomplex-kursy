@@ -7,6 +7,14 @@
       "image": "",
       "file": "",
       "link": ""
+    },
+    {
+      "id": null,
+      "question": "test kolorow",
+      "answer": "[color=#ef4444]kolor tekstu[/color]\n\n[mark=purple]marker[/mark]",
+      "image": "",
+      "file": "",
+      "link": ""
     }
   ]
 }
