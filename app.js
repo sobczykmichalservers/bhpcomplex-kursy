@@ -1272,11 +1272,11 @@ function vCheat() {
     <div class="pyt-kontener">
       <div class="q-top-row"><div class="q-n">Pytanie ${S.bi + 1}</div>
         <button class="btn-hard ${isHard(S.cat, q.id) ? 'btn-hard--on' : ''}" id="btn-hard" title="Oznacz jako trudne">${isHard(S.cat, q.id) ? I.flagFill : I.flag}</button></div>
-      <div class="q-t">${q.question}</div>
+      <div class="q-t">${fmtInlineText(q.question)}</div>
       ${q.image ? `<img src="${q.image}" alt="Ilustracja" class="q-img" data-src="${q.image}" onerror="this.style.display='none'"/>` : ''}
       <div class="odp-lista">${q.options.map((o, i) => `
         <div class="odp-btn odp-btn--lk ${i === q.correct ? 'odp-btn--ok' : ''}">
-          <span class="odp-btn__l">${LT[i]}</span><span class="odp-btn__t">${o}</span>
+          <span class="odp-btn__l">${LT[i]}</span><span class="odp-btn__t">${fmtInlineText(o)}</span>
         </div>`).join('')}</div>
     </div>
     ${navPanel(S.bi, tot)}
@@ -1299,11 +1299,11 @@ function vTrain() {
     <div class="pyt-kontener">
       <div class="q-top-row"><div class="q-n">Pytanie ${S.ti + 1}</div>
         <button class="btn-hard ${isHard(S.cat, q.id) ? 'btn-hard--on' : ''}" id="btn-hard" title="Oznacz jako trudne">${isHard(S.cat, q.id) ? I.flagFill : I.flag}</button></div>
-      <div class="q-t">${q.question}</div>
+      <div class="q-t">${fmtInlineText(q.question)}</div>
       ${q.image ? `<img src="${q.image}" alt="Ilustracja" class="q-img" data-src="${q.image}" onerror="this.style.display='none'"/>` : ''}
       <div class="odp-lista" id="odp-lista">${q.options.map((o, i) => `
         <button class="odp-btn" data-i="${i}" id="o${i}">
-          <span class="odp-btn__l">${LT[i]}</span><span class="odp-btn__t">${o}</span>
+          <span class="odp-btn__l">${LT[i]}</span><span class="odp-btn__t">${fmtInlineText(o)}</span>
         </button>`).join('')}</div>
     </div>
     ${navPanel(S.ti, tot)}
@@ -1362,13 +1362,13 @@ function vClipboard() {
       return `
       <div class="clip-card" id="clip-${idx}">
         <div class="clip-card__top">
-          <div class="clip-card__q"><span class="clip-card__num">Pytanie ${qNum}</span>${q.question}</div>
+          <div class="clip-card__q"><span class="clip-card__num">Pytanie ${qNum}</span>${fmtInlineText(q.question)}</div>
           <button class="clip-card__del" data-qid="${q.id}" title="Usuń ze schowka">${I.trash}</button>
         </div>
         ${q.image ? `<img src="${q.image}" alt="Ilustracja" class="q-img" data-src="${q.image}" onerror="this.style.display='none'"/>` : ''}
         <div class="odp-lista">${q.options.map((o, i) => `
           <div class="odp-btn odp-btn--lk ${i === q.correct ? 'odp-btn--ok' : ''}">
-            <span class="odp-btn__l">${LT[i]}</span><span class="odp-btn__t">${o}</span>
+            <span class="odp-btn__l">${LT[i]}</span><span class="odp-btn__t">${fmtInlineText(o)}</span>
           </div>`).join('')}</div>
       </div>`;
     }).join('');
@@ -1463,11 +1463,11 @@ function vExam() {
       <div class="prog__bar"><div class="prog__fill" style="width:${pct}%"></div></div></div>
     <div class="pyt-kontener">
       <div class="q-n">Pytanie ${S.ei + 1}</div>
-      <div class="q-t">${q.question}</div>
+      <div class="q-t">${fmtInlineText(q.question)}</div>
       ${q.image ? `<img src="${q.image}" alt="Ilustracja" class="q-img" data-src="${q.image}" onerror="this.style.display='none'"/>` : ''}
       <div class="odp-lista" id="odp-lista">${q.options.map((o, i) => `
         <button class="odp-btn ${i === sel ? 'odp-btn--sel' : ''}" data-i="${i}" id="eo${i}">
-          <span class="odp-btn__l">${LT[i]}</span><span class="odp-btn__t">${o}</span>
+          <span class="odp-btn__l">${LT[i]}</span><span class="odp-btn__t">${fmtInlineText(o)}</span>
         </button>`).join('')}</div>
       <div class="exam-nav-btns" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px">
         <button class="btn btn--o btn--s" id="eprv" ${S.ei === 0 ? 'disabled' : ''}>
@@ -1578,10 +1578,10 @@ function vResult() {
   let revHtml = '';
   if (isBhp) {
     revHtml = mis.length ? `<div class="rev"><h2>Przegląd błędów (${mis.length})</h2>
-      ${mis.map(m => `<div class="ri"><div class="ri__q">${m.q}</div>
+      ${mis.map(m => `<div class="ri"><div class="ri__q">${fmtInlineText(m.q)}</div>
         ${m.img ? `<img class="ri__img" src="${m.img}" alt="Grafika do pytania" loading="lazy">` : ''}
-        <div class="ri__r ri__r--b"><span class="dot dot--r"></span><span>Twoja: ${m.u}</span></div>
-        <div class="ri__r ri__r--g"><span class="dot dot--g"></span><span>Poprawna: ${m.c}</span></div></div>`).join('')}
+        <div class="ri__r ri__r--b"><span class="dot dot--r"></span><span>Twoja: ${fmtInlineText(m.u)}</span></div>
+        <div class="ri__r ri__r--g"><span class="dot dot--g"></span><span>Poprawna: ${fmtInlineText(m.c)}</span></div></div>`).join('')}
     </div>` : `<div class="rev" style="text-align:center;margin-top:24px">
       <p style="color:var(--ok);font-weight:600">🏆 Bezbłędnie!</p></div>`;
   } else {
@@ -1613,7 +1613,7 @@ function vResult() {
         }
         return `<div class="${cls}">
           <span class="odp-btn__l">${LT[oIdx] || (oIdx + 1)}</span>
-          <span class="odp-btn__t">${opt}</span>
+          <span class="odp-btn__t">${fmtInlineText(opt)}</span>
           ${tag}
         </div>`;
       }).join('');
@@ -1625,7 +1625,7 @@ function vResult() {
               <span class="clip-card__num" style="margin-bottom:0">Pytanie ${i + 1} z ${tot}</span>
               ${statusBadge}
             </div>
-            ${q.question}
+            ${fmtInlineText(q.question)}
           </div>
         </div>
         ${q.image ? `<img src="${q.image}" alt="Ilustracja" class="q-img" data-src="${q.image}" loading="lazy" onerror="this.style.display='none'"/>` : ''}
@@ -1703,7 +1703,7 @@ function renderToc(data, itemPrefix = 'Pytanie') {
   const items = data.map((q, idx) => `
     <button type="button" class="toc-item" data-idx="${idx}">
       <span class="toc-item__num">${idx + 1}.</span>
-      <span class="toc-item__txt">${q.question || (itemPrefix + ' ' + (idx + 1))}</span>
+      <span class="toc-item__txt">${fmtInlineText(q.question || (itemPrefix + ' ' + (idx + 1)))}</span>
     </button>
   `).join('');
 
@@ -1862,8 +1862,37 @@ function formatInlineRich(line) {
   s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
   // Kod inline: `tekst`
   s = s.replace(/`([^`]+)`/g, '<code class="rich-code">$1</code>');
+  // Kolor tekstu i marker (zakreślacz): [color=...]...[/color], [mark=...]...[/mark], ==...==
+  s = applyColorAndMark(s);
 
   return s.replace(/\x00TAG(\d+)\x00/g, (_, idx) => tags[Number(idx)] || '');
+}
+
+function applyColorAndMark(str) {
+  if (!str) return '';
+  let out = String(str);
+  // Kolor tekstu: [color=#ef4444]tekst[/color]
+  out = out.replace(/\[color=(#[0-9a-fA-F]{3,6}|[a-zA-Z]+)\]([\s\S]*?)\[\/color\]/g, (_, col, txt) => {
+    return `<span class="rich-color" style="color:${col}">${txt}</span>`;
+  });
+  // Marker / zakreślacz: [mark=yellow]tekst[/mark] lub [mark=#facc15]tekst[/mark]
+  out = out.replace(/\[mark=(#[0-9a-fA-F]{3,6}|[a-zA-Z]+)\]([\s\S]*?)\[\/mark\]/g, (_, col, txt) => {
+    const c = col.toLowerCase();
+    if (c.startsWith('#')) {
+      return `<mark class="rich-mark" style="background-color:${c}3d;border-bottom-color:${c};color:inherit">${txt}</mark>`;
+    }
+    return `<mark class="rich-mark rich-mark--${c}">${txt}</mark>`;
+  });
+  // Skrót Markdown na żółty marker: ==tekst==
+  out = out.replace(/==([^=\n]+)==/g, '<mark class="rich-mark rich-mark--yellow">$1</mark>');
+  return out;
+}
+
+function fmtInlineText(str) {
+  if (str == null) return '';
+  let s = String(str);
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  return applyColorAndMark(s);
 }
 
 function renderRichText(raw) {
@@ -2025,7 +2054,7 @@ function renderList(title, data, subtitle, itemPrefix = 'Pytanie', allowAudio = 
               </div>
               <button type="button" class="clip-card__top-link" title="Wróć do spisu treści">↑ Spis treści</button>
             </div>
-            ${q.question}
+            ${fmtInlineText(q.question)}
           </div>
         </div>
         ${q.image ? `<img src="${q.image}" alt="Ilustracja" class="q-img" data-src="${q.image}" onerror="this.style.display='none'"/>` : ''}

@@ -3074,6 +3074,95 @@ html[data-font="2"] .modes--udt .mbtn__d {
   box-shadow: 0 0 0 2px rgba(245, 184, 79, .24) !important;
 }
 
+/* ═══════ KOLOR TEKSTU I MARKER (ZAKREŚLACZ) Z CMS ═══════ */
+.rich-color {
+  font-weight: 600;
+}
+
+.rich-mark {
+  display: inline;
+  padding: 1px 6px;
+  margin: 0 1px;
+  border-radius: 5px;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.rich-mark--yellow {
+  background: rgba(250, 204, 21, 0.25);
+  color: #fde047;
+  border-bottom-color: rgba(250, 204, 21, 0.65);
+}
+
+.rich-mark--green {
+  background: rgba(34, 197, 94, 0.24);
+  color: #86efac;
+  border-bottom-color: rgba(34, 197, 94, 0.6);
+}
+
+.rich-mark--red {
+  background: rgba(239, 68, 68, 0.24);
+  color: #fca5a5;
+  border-bottom-color: rgba(239, 68, 68, 0.6);
+}
+
+.rich-mark--blue {
+  background: rgba(56, 189, 248, 0.24);
+  color: #7dd3fc;
+  border-bottom-color: rgba(56, 189, 248, 0.6);
+}
+
+.rich-mark--orange {
+  background: rgba(245, 184, 79, 0.26);
+  color: #fcd34d;
+  border-bottom-color: rgba(245, 184, 79, 0.65);
+}
+
+.rich-mark--purple {
+  background: rgba(168, 85, 247, 0.25);
+  color: #d8b4fe;
+  border-bottom-color: rgba(168, 85, 247, 0.6);
+}
+
+[data-theme="light"] .rich-mark--yellow {
+  background: rgba(250, 204, 21, 0.42);
+  color: #713f12;
+  border-bottom-color: #eab308;
+}
+
+[data-theme="light"] .rich-mark--green {
+  background: rgba(34, 197, 94, 0.28);
+  color: #14532d;
+  border-bottom-color: #16a34a;
+}
+
+[data-theme="light"] .rich-mark--red {
+  background: rgba(239, 68, 68, 0.24);
+  color: #7f1d1d;
+  border-bottom-color: #dc2626;
+}
+
+[data-theme="light"] .rich-mark--blue {
+  background: rgba(56, 189, 248, 0.28);
+  color: #0c4a6e;
+  border-bottom-color: #0284c7;
+}
+
+[data-theme="light"] .rich-mark--orange {
+  background: rgba(245, 158, 11, 0.30);
+  color: #78350f;
+  border-bottom-color: #d97706;
+}
+
+[data-theme="light"] .rich-mark--purple {
+  background: rgba(168, 85, 247, 0.24);
+  color: #581c87;
+  border-bottom-color: #9333ea;
+}
+
+
 
 
 
