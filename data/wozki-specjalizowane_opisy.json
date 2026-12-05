@@ -21,7 +21,7 @@
     {
       "id": 3,
       "question": "Sprawdzenie systemu sygnalizacji/oświetlenia.",
-      "answer": "Załączyć oświetlenie pozycyjne, mijania, drogowe, kierunkowskazy, światło stop, Pamiętaj! Światło wsteczne zapala się po wrzucaniu biegu wstecznego i zwolnieniu hamulca ręcznego. Sprawdzamy klakson. Po uruchomieniu urządzenia kontrolki na desce rozdzielczej. Kontrola wskaźnika ogranicznika udźwigu (prawy słupek u góry - naciśnij test i sprawdź czy wszystkie diody zapalą się)",
+      "answer": "- Załączyć oświetlenie (pozycyjne, mijania, drogowe, kierunkowskazy) i sprawdzić czy świecą,\n- Światło stop, UWAGA! Światło wsteczne zapala się po wrzucaniu biegu wstecznego i zwolnieniu hamulca ręcznego - poproś inspektora aby sprawdził czy się świecą.\n- Sprawdzamy klakson. \n- Po uruchomieniu urządzenia kontrolki na desce rozdzielczej powinny zgasnąć. \n- Kontrola wskaźnika ogranicznika udźwigu (prawy słupek u góry - naciśnij test i sprawdź czy wszystkie diody zapalą się)\n![](/img/wozki-specjalizowane/JCB_test%20wskaznika%20ogranicznika.webp)",
       "image": "",
       "file": "",
       "audio": "",
@@ -30,7 +30,7 @@
     {
       "id": 4,
       "question": "Sprawdzenie poprawności działania hamulca zasadniczego.",
-      "answer": "- Sprawdzenie czy pedał hamulca nie wpada w podłogę, jeżeli nie to wcisnąć go wrzucić bieg do przodu/tyłu i przy wciśniętym pedale hamulca próbować ruszyć,\n- Rozpędzić wózek i zdecydowanie zahamować – po śladach hamowania można ocenić czy koło lewe i prawe równomiernie hamuje. Próbę najpierw wykonać bez ładunku do przodu i do tyłu, później z obciążeniem. Próba z obciążeniem tylko do tyłu !!!",
+      "answer": "- Sprawdzamy czy pedał hamulca nie wpada w podłogę, jeżeli nie to wcisnąć go wrzucić bieg do przodu/tyłu i przy wciśniętym pedale hamulca spróbuj ruszyć, urządzenie powinno stać w miejscu.\n- Rozpędzamy wózek i zdecydowanie hamujemy – po śladach hamowania oceniamy czy koło lewe i prawe równomiernie hamuje. \nPróbę wykonujemy bez ładunku do przodu i do tyłu.\n- Na koniec wykonujemy próbę hamowania z obciążeniem w kierunku do tyłu z bezpieczną prędkością !!!",
       "image": "",
       "file": "",
       "audio": "",
@@ -39,7 +39,7 @@
     {
       "id": 5,
       "question": "Sprawdzenie poprawności działania hamulca pomocniczego.",
-      "answer": "- Zaciągnąć hamulec ręczny i próbować ruszyć do przodu / tyłu.\n- W przypadku gdy wózek ma hamulec pomocniczy, który rozłącza mechanizm jazdy – wjeżdżamy na pochylenie i zaciągamy hamulec ręczny lub delikatnie rozpędzamy wózek i zaciągamy hamulec ręczny. \n- Pobrać ładunek nominalny wjechać na pochylenie (8% dla wózków elektrycznych, 15% dla spalinowych) zaciągnąć hamulec i wózek powinien utrzymać się 5 - 10 min",
+      "answer": "- Zaciągamy hamulec ręczny i próbować ruszyć do przodu / tyłu.\n- W przypadku gdy wózek ma hamulec pomocniczy, który rozłącza mechanizm jazdy – pobieramy ładunek nominalny wjeżdżamy na pochylenie (około 15%) i zaciągamy hamulec ręczny, wózek powinien się stoczyć przez około 5 - 10 min\n- Delikatnie rozpędzamy wózek i zaciągamy hamulec ręczny.",
       "image": "",
       "file": "",
       "audio": "",
