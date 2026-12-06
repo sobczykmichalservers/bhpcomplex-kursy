@@ -1700,12 +1700,15 @@ async function saveBhpResult(login, signature, sc, tot, pct) {
 /// ─── INTERAKTYWNY SPIS TREŚCI (TOC) ─────────────────────────
 function renderToc(data, itemPrefix = 'Pytanie') {
   if (!data || data.length === 0) return '';
-  const items = data.map((q, idx) => `
+  const items = data.map((q, idx) => {
+    const firstLine = q.question ? String(q.question).split('\n')[0] : (itemPrefix + ' ' + (idx + 1));
+    return `
     <button type="button" class="toc-item" data-idx="${idx}">
       <span class="toc-item__num">${idx + 1}.</span>
-      <span class="toc-item__txt">${fmtInlineText(q.question || (itemPrefix + ' ' + (idx + 1)))}</span>
+      <span class="toc-item__txt">${fmtInlineText(firstLine)}</span>
     </button>
-  `).join('');
+  `;
+  }).join('');
 
   return `
     <nav class="toc-box" id="toc-box" aria-label="Spis treści">
@@ -1848,6 +1851,8 @@ function formatInlineRich(line) {
     return stash(`<a href="${href}" target="_blank" rel="noopener" class="rich-link">${label}</a>`);
   });
 
+  // Łamanie linii HTML wewnątrz komórek tabeli (<br>, <br/>)
+  s = s.replace(/<br\s*\/?>/gi, () => stash('<br/>'));
   // Pogrubienie + kursywa: ***tekst***, **_tekst_**, _**tekst**_
   s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
   s = s.replace(/\*\*_([^_]+)_\*\*/g, '<strong><em>$1</em></strong>');
@@ -1866,6 +1871,25 @@ function formatInlineRich(line) {
   s = applyColorAndMark(s);
 
   return s.replace(/\x00TAG(\d+)\x00/g, (_, idx) => tags[Number(idx)] || '');
+}
+
+function splitTableCells(rowTrimmed) {
+  return rowTrimmed
+    .slice(1, -1)
+    .replace(/\\\|/g, '\x01PIPE\x01')
+    .split('|')
+    .map(c => c.replace(/\x01PIPE\x01/g, '|').trim());
+}
+
+function parseTableAlignments(sepTrimmed) {
+  if (!sepTrimmed || !/^\|[\s\-:|]+\|$/.test(sepTrimmed)) return null;
+  return splitTableCells(sepTrimmed).map(col => {
+    const left = col.startsWith(':');
+    const right = col.endsWith(':');
+    if (left && right) return 'center';
+    if (right) return 'right';
+    return '';
+  });
 }
 
 function applyColorAndMark(str) {
@@ -1888,11 +1912,74 @@ function applyColorAndMark(str) {
   return out;
 }
 
-function fmtInlineText(str) {
-  if (str == null) return '';
+function fmtSingleLineInline(str) {
   let s = String(str);
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   return applyColorAndMark(s);
+}
+
+function fmtInlineText(str) {
+  if (str == null) return '';
+  const raw = String(str);
+  if (!raw.includes('\n')) return fmtSingleLineInline(raw);
+
+  // Jeśli pole wieloliniowe (np. Treść pytania) zawiera tabelę Markdown, wyrenderuj ją czysto
+  const lines = raw.replace(/\r\n/g, '\n').split('\n');
+  const hasTable = lines.some(l => {
+    const t = l.trim();
+    return t.startsWith('|') && t.endsWith('|') && t.length > 2;
+  });
+  if (!hasTable) {
+    return lines.map(fmtSingleLineInline).join('<br/>');
+  }
+
+  let out = '';
+  let inTable = false;
+  let tableAligns = [];
+  let textBuf = [];
+  const flushText = () => {
+    if (textBuf.length) {
+      out += textBuf.map(fmtSingleLineInline).join('<br/>');
+      textBuf = [];
+    }
+  };
+  const closeTbl = () => {
+    if (inTable) {
+      out += '</tbody></table></div>';
+      inTable = false;
+      tableAligns = [];
+    }
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].trim();
+    if (t.startsWith('|') && t.endsWith('|') && t.length > 2) {
+      if (/^\|[\s\-:|]+\|$/.test(t)) continue;
+      flushText();
+      const cells = splitTableCells(t).map(c => formatInlineRich(c));
+      if (!inTable) {
+        const nextTrimmed = (lines[i + 1] || '').trim();
+        tableAligns = parseTableAlignments(nextTrimmed) || [];
+        if (tableAligns.length) i++;
+        out += `<div class="rich-table-wrap"><table class="rich-table"><thead><tr>${cells.map((c, idx) => {
+          const al = tableAligns[idx] ? ` style="text-align:${tableAligns[idx]}"` : '';
+          return `<th${al}>${c}</th>`;
+        }).join('')}</tr></thead><tbody>`;
+        inTable = true;
+      } else {
+        out += `<tr>${cells.map((c, idx) => {
+          const al = tableAligns[idx] ? ` style="text-align:${tableAligns[idx]}"` : '';
+          return `<td${al}>${c}</td>`;
+        }).join('')}</tr>`;
+      }
+    } else {
+      closeTbl();
+      if (t || textBuf.length) textBuf.push(lines[i]);
+    }
+  }
+  closeTbl();
+  flushText();
+  return out;
 }
 
 function renderRichText(raw) {
@@ -1902,11 +1989,12 @@ function renderRichText(raw) {
   let inUl = false;
   let inOl = false;
   let inTable = false;
+  let tableAligns = [];
 
   const closeLists = () => {
     if (inUl) { html += '</ul>'; inUl = false; }
     if (inOl) { html += '</ol>'; inOl = false; }
-    if (inTable) { html += '</tbody></table></div>'; inTable = false; }
+    if (inTable) { html += '</tbody></table></div>'; inTable = false; tableAligns = []; }
   };
 
   for (let i = 0; i < lines.length; i++) {
@@ -1945,7 +2033,7 @@ function renderRichText(raw) {
     const ulMatch = trimmed.match(/^([-*•])\s+(.+)$/);
     if (ulMatch) {
       if (inOl) { html += '</ol>'; inOl = false; }
-      if (inTable) { html += '</tbody></table></div>'; inTable = false; }
+      if (inTable) { html += '</tbody></table></div>'; inTable = false; tableAligns = []; }
       if (!inUl) { html += '<ul class="rich-ul">'; inUl = true; }
       html += `<li>${formatInlineRich(ulMatch[2])}</li>`;
       continue;
@@ -1955,7 +2043,7 @@ function renderRichText(raw) {
     const olMatch = trimmed.match(/^\d+[.)]\s+(.+)$/);
     if (olMatch) {
       if (inUl) { html += '</ul>'; inUl = false; }
-      if (inTable) { html += '</tbody></table></div>'; inTable = false; }
+      if (inTable) { html += '</tbody></table></div>'; inTable = false; tableAligns = []; }
       if (!inOl) { html += '<ol class="rich-ol">'; inOl = true; }
       html += `<li>${formatInlineRich(olMatch[1])}</li>`;
       continue;
@@ -1966,12 +2054,21 @@ function renderRichText(raw) {
       if (/^\|[\s\-:|]+\|$/.test(trimmed)) continue; // separator wiersza nagłówka
       if (inUl) { html += '</ul>'; inUl = false; }
       if (inOl) { html += '</ol>'; inOl = false; }
-      const cells = trimmed.slice(1, -1).split('|').map(c => formatInlineRich(c.trim()));
+      const cells = splitTableCells(trimmed).map(c => formatInlineRich(c));
       if (!inTable) {
-        html += `<div class="rich-table-wrap"><table class="rich-table"><thead><tr>${cells.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>`;
+        const nextTrimmed = (lines[i + 1] || '').trim();
+        tableAligns = parseTableAlignments(nextTrimmed) || [];
+        if (tableAligns.length) i++;
+        html += `<div class="rich-table-wrap"><table class="rich-table"><thead><tr>${cells.map((c, idx) => {
+          const al = tableAligns[idx] ? ` style="text-align:${tableAligns[idx]}"` : '';
+          return `<th${al}>${c}</th>`;
+        }).join('')}</tr></thead><tbody>`;
         inTable = true;
       } else {
-        html += `<tr>${cells.map(c => `<td>${c}</td>`).join('')}</tr>`;
+        html += `<tr>${cells.map((c, idx) => {
+          const al = tableAligns[idx] ? ` style="text-align:${tableAligns[idx]}"` : '';
+          return `<td${al}>${c}</td>`;
+        }).join('')}</tr>`;
       }
       continue;
     }

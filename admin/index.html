@@ -697,10 +697,212 @@
         }
 
         // ─── Pływający pasek dla zwykłych pól tekstowych (Treść pytania, Odpowiedzi, tryb Markdown) ───
+        // ─── Kreator tabeli dla zwykłych pól wieloliniowych (np. Treść pytania) ───
+        function openTableModal() {
+          return new Promise((resolve) => {
+            let cols = 3;
+            let rows = 3; // wiersz 0 = nagłówek, pozostałe = wiersze danych
+            let data = Array.from({ length: rows }, (_, r) =>
+              Array.from({ length: cols }, (__, c) =>
+                r === 0 ? `Kolumna ${c + 1}` : ''
+              )
+            );
+
+            const overlay = document.createElement('div');
+            overlay.id = 'cms-table-modal-overlay';
+            overlay.style.cssText =
+              'position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,0.68);' +
+              'display:flex;align-items:center;justify-content:center;padding:16px;' +
+              'backdrop-filter:blur(4px);font-family:system-ui,-apple-system,Segoe UI,sans-serif;';
+
+            const card = document.createElement('div');
+            card.style.cssText =
+              'background:#151821;color:#f1f5f9;border:1px solid #2a3040;border-radius:16px;' +
+              'width:min(680px,100%);max-height:90vh;display:flex;flex-direction:column;' +
+              'padding:20px;box-shadow:0 18px 48px rgba(0,0,0,0.65);';
+
+            const title = document.createElement('div');
+            title.style.cssText =
+              'font-size:17px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;';
+            title.innerHTML = '<span>📊 Kreator tabeli</span>';
+
+            const closeX = document.createElement('button');
+            closeX.type = 'button';
+            closeX.textContent = '✕';
+            closeX.style.cssText =
+              'background:transparent;border:none;color:#94a3b8;font-size:18px;cursor:pointer;padding:4px 8px;border-radius:6px;';
+            title.appendChild(closeX);
+            card.appendChild(title);
+
+            // Pasek sterowania liczbą wierszy i kolumn
+            const controls = document.createElement('div');
+            controls.style.cssText =
+              'display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;';
+
+            function makeCtrlBtn(label, onClick) {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = label;
+              b.style.cssText =
+                'background:#1e2433;color:#f1f5f9;border:1px solid #2e3646;border-radius:8px;' +
+                'padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;';
+              b.onclick = onClick;
+              return b;
+            }
+
+            const sizeInfo = document.createElement('span');
+            sizeInfo.style.cssText =
+              'margin-left:auto;font-size:12px;color:#94a3b8;font-weight:600;';
+
+            controls.appendChild(
+              makeCtrlBtn('+ Dodaj wiersz', () => {
+                if (rows >= 25) return;
+                rows++;
+                data.push(Array(cols).fill(''));
+                renderGrid();
+              })
+            );
+            controls.appendChild(
+              makeCtrlBtn('− Usuń wiersz', () => {
+                if (rows <= 2) return;
+                rows--;
+                data.pop();
+                renderGrid();
+              })
+            );
+            controls.appendChild(
+              makeCtrlBtn('+ Dodaj kolumnę', () => {
+                if (cols >= 10) return;
+                cols++;
+                data.forEach((row, r) =>
+                  row.push(r === 0 ? `Kolumna ${cols}` : '')
+                );
+                renderGrid();
+              })
+            );
+            controls.appendChild(
+              makeCtrlBtn('− Usuń kolumnę', () => {
+                if (cols <= 1) return;
+                cols--;
+                data.forEach((row) => row.pop());
+                renderGrid();
+              })
+            );
+            controls.appendChild(sizeInfo);
+            card.appendChild(controls);
+
+            // Kontener tabeli
+            const gridWrap = document.createElement('div');
+            gridWrap.style.cssText =
+              'overflow:auto;border:1px solid #2a3040;border-radius:10px;background:#0d1017;margin-bottom:16px;max-height:52vh;';
+            card.appendChild(gridWrap);
+
+            function renderGrid() {
+              sizeInfo.textContent = `${cols} kol. × ${rows} wierszy (1. wiersz = nagłówek)`;
+              const tbl = document.createElement('table');
+              tbl.style.cssText = 'width:100%;border-collapse:collapse;min-width:360px;';
+
+              for (let r = 0; r < rows; r++) {
+                const tr = document.createElement('tr');
+                for (let c = 0; c < cols; c++) {
+                  const cell = document.createElement(r === 0 ? 'th' : 'td');
+                  cell.style.cssText =
+                    'border:1px solid #262c3a;padding:0;' +
+                    (r === 0 ? 'background:rgba(245,184,79,0.14);' : '');
+
+                  const inp = document.createElement('input');
+                  inp.type = 'text';
+                  inp.value = data[r][c] || '';
+                  inp.placeholder =
+                    r === 0 ? `Nagłówek ${c + 1}` : 'Wpisz wartość...';
+                  inp.style.cssText =
+                    'width:100%;box-sizing:border-box;border:none;background:transparent;' +
+                    'padding:9px 10px;font-size:13px;outline:none;' +
+                    (r === 0
+                      ? 'color:#f5b84f;font-weight:700;'
+                      : 'color:#f1f5f9;font-weight:400;');
+                  inp.addEventListener('input', () => {
+                    data[r][c] = inp.value;
+                  });
+                  cell.appendChild(inp);
+                  tr.appendChild(cell);
+                }
+                tbl.appendChild(tr);
+              }
+              gridWrap.replaceChildren(tbl);
+            }
+
+            const actions = document.createElement('div');
+            actions.style.cssText =
+              'display:flex;align-items:center;justify-content:flex-end;gap:8px;';
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.textContent = 'Anuluj';
+            cancelBtn.style.cssText =
+              'padding:9px 14px;border-radius:10px;border:1px solid #2e3646;' +
+              'background:transparent;color:#94a3b8;font-size:13px;font-weight:600;cursor:pointer;';
+
+            const applyBtn = document.createElement('button');
+            applyBtn.type = 'button';
+            applyBtn.textContent = '✓ Wstaw tabelę';
+            applyBtn.style.cssText =
+              'padding:9px 18px;border-radius:10px;border:none;' +
+              'background:#f5b84f;color:#0f1218;font-size:13px;font-weight:700;cursor:pointer;';
+
+            function finish(ok) {
+              document.removeEventListener('keydown', onKey, true);
+              overlay.remove();
+              if (!ok) {
+                resolve(null);
+                return;
+              }
+              const esc = (v) =>
+                String(v || '')
+                  .trim()
+                  .replace(/\|/g, '\\|');
+              const hdr =
+                '| ' + data[0].map((v, i) => esc(v) || `Kolumna ${i + 1}`).join(' | ') + ' |';
+              const sep = '| ' + Array(cols).fill('---').join(' | ') + ' |';
+              const body = data
+                .slice(1)
+                .map((row) => '| ' + row.map((v) => esc(v) || ' ').join(' | ') + ' |');
+              resolve([hdr, sep, ...body].join('\n'));
+            }
+
+            function onKey(e) {
+              if (e.key === 'Escape') {
+                e.preventDefault();
+                finish(false);
+              }
+            }
+
+            cancelBtn.onclick = () => finish(false);
+            closeX.onclick = () => finish(false);
+            applyBtn.onclick = () => finish(true);
+            overlay.addEventListener('click', (e) => {
+              if (e.target === overlay) finish(false);
+            });
+            document.addEventListener('keydown', onKey, true);
+
+            actions.appendChild(cancelBtn);
+            actions.appendChild(applyBtn);
+            card.appendChild(actions);
+
+            renderGrid();
+            overlay.appendChild(card);
+            document.body.appendChild(overlay);
+          });
+        }
+
         let activeInput = null;
         let selStart = 0;
         let selEnd = 0;
         let quickBar = null;
+        let quickLbl = null;
+        let btnColor = null;
+        let btnMarker = null;
+        let btnTable = null;
 
         function ensureQuickBar() {
           if (quickBar) return quickBar;
@@ -711,10 +913,10 @@
             'background:#151821;color:#f8fafc;border:1px solid #f5b84f;border-radius:999px;padding:6px 12px;' +
             'box-shadow:0 10px 30px rgba(0,0,0,0.55);font:600 12px system-ui,-apple-system,Segoe UI,sans-serif;';
 
-          const lbl = document.createElement('span');
-          lbl.textContent = 'Zaznaczono:';
-          lbl.style.cssText = 'color:#94a3b8;margin-right:2px;';
-          quickBar.appendChild(lbl);
+          quickLbl = document.createElement('span');
+          quickLbl.textContent = 'Narzędzia:';
+          quickLbl.style.cssText = 'color:#94a3b8;margin-right:2px;';
+          quickBar.appendChild(quickLbl);
 
           function makeBtn(text, onClick) {
             const b = document.createElement('button');
@@ -730,53 +932,71 @@
             return b;
           }
 
-          quickBar.appendChild(
-            makeBtn('🎨 Kolor', async () => {
-              if (!activeInput) return;
-              const target = activeInput;
-              const s = selStart;
-              const e = selEnd;
-              const rawSel = (target.value || '').slice(s, e);
-              if (!rawSel) return;
-              hideQuickBar();
-              const res = await openColorModal({
-                mode: 'color',
-                text: rawSel,
-                color: '#ef4444',
-                isEdit: false,
-              });
-              if (!res) return;
-              const rep =
-                res.color === 'none'
-                  ? res.text
-                  : `[color=${res.color}]${res.text}[/color]`;
-              replaceInInput(target, s, e, rep);
-            })
-          );
+          btnColor = makeBtn('🎨 Kolor', async () => {
+            if (!activeInput) return;
+            const target = activeInput;
+            const s = selStart;
+            const e = selEnd;
+            const rawSel = (target.value || '').slice(s, e);
+            if (!rawSel) return;
+            hideQuickBar();
+            const res = await openColorModal({
+              mode: 'color',
+              text: rawSel,
+              color: '#ef4444',
+              isEdit: false,
+            });
+            if (!res) return;
+            const rep =
+              res.color === 'none'
+                ? res.text
+                : `[color=${res.color}]${res.text}[/color]`;
+            replaceInInput(target, s, e, rep);
+          });
 
-          quickBar.appendChild(
-            makeBtn('🖍️ Marker', async () => {
-              if (!activeInput) return;
-              const target = activeInput;
-              const s = selStart;
-              const e = selEnd;
-              const rawSel = (target.value || '').slice(s, e);
-              if (!rawSel) return;
-              hideQuickBar();
-              const res = await openColorModal({
-                mode: 'mark',
-                text: rawSel,
-                color: 'yellow',
-                isEdit: false,
-              });
-              if (!res) return;
-              const rep =
-                res.color === 'none'
-                  ? res.text
-                  : `[mark=${res.color}]${res.text}[/mark]`;
-              replaceInInput(target, s, e, rep);
-            })
-          );
+          btnMarker = makeBtn('🖍️ Marker', async () => {
+            if (!activeInput) return;
+            const target = activeInput;
+            const s = selStart;
+            const e = selEnd;
+            const rawSel = (target.value || '').slice(s, e);
+            if (!rawSel) return;
+            hideQuickBar();
+            const res = await openColorModal({
+              mode: 'mark',
+              text: rawSel,
+              color: 'yellow',
+              isEdit: false,
+            });
+            if (!res) return;
+            const rep =
+              res.color === 'none'
+                ? res.text
+                : `[mark=${res.color}]${res.text}[/mark]`;
+            replaceInInput(target, s, e, rep);
+          });
+
+          btnTable = makeBtn('📊 Tabela', async () => {
+            if (!activeInput || activeInput.tagName !== 'TEXTAREA') return;
+            const target = activeInput;
+            const pos =
+              typeof target.selectionEnd === 'number'
+                ? target.selectionEnd
+                : (target.value || '').length;
+            hideQuickBar();
+            const mdTable = await openTableModal();
+            if (!mdTable) return;
+            const val = target.value || '';
+            const before = val.slice(0, pos);
+            const after = val.slice(pos);
+            const prefix = before.length > 0 && !before.endsWith('\n') ? '\n\n' : '';
+            const suffix = after.length > 0 && !after.startsWith('\n') ? '\n\n' : '';
+            replaceInInput(target, pos, pos, prefix + mdTable + suffix);
+          });
+
+          quickBar.appendChild(btnColor);
+          quickBar.appendChild(btnMarker);
+          quickBar.appendChild(btnTable);
 
           document.body.appendChild(quickBar);
           return quickBar;
@@ -801,31 +1021,50 @@
         }
 
         function checkInputSelection() {
-          if (document.getElementById('cms-color-modal-overlay')) {
+          if (
+            document.getElementById('cms-color-modal-overlay') ||
+            document.getElementById('cms-table-modal-overlay')
+          ) {
             hideQuickBar();
             return;
           }
           const el = document.activeElement;
-          if (
+          const isValidField =
             el &&
             (el.tagName === 'TEXTAREA' ||
               (el.tagName === 'INPUT' &&
-                (!el.type || el.type === 'text' || el.type === 'search'))) &&
+                (!el.type || el.type === 'text' || el.type === 'search')));
+          if (!isValidField) {
+            hideQuickBar();
+            return;
+          }
+
+          const hasSelection =
             typeof el.selectionStart === 'number' &&
             typeof el.selectionEnd === 'number' &&
-            el.selectionEnd > el.selectionStart
-          ) {
-            activeInput = el;
-            selStart = el.selectionStart;
-            selEnd = el.selectionEnd;
-            const bar = ensureQuickBar();
-            bar.style.display = 'flex';
-          } else {
+            el.selectionEnd > el.selectionStart;
+          const isPlainTextarea =
+            el.tagName === 'TEXTAREA' && !el.closest('.sui.text-editor');
+
+          if (!hasSelection && !isPlainTextarea) {
             hideQuickBar();
+            return;
           }
+
+          activeInput = el;
+          selStart = el.selectionStart || 0;
+          selEnd = el.selectionEnd || 0;
+          const bar = ensureQuickBar();
+          quickLbl.textContent = hasSelection ? 'Zaznaczono:' : 'Wstaw:';
+          btnColor.style.display = hasSelection ? 'inline-block' : 'none';
+          btnMarker.style.display = hasSelection ? 'inline-block' : 'none';
+          btnTable.style.display = isPlainTextarea ? 'inline-block' : 'none';
+          bar.style.display = 'flex';
         }
 
         document.addEventListener('selectionchange', checkInputSelection);
+        document.addEventListener('focusin', () => setTimeout(checkInputSelection, 10));
+        document.addEventListener('focusout', () => setTimeout(checkInputSelection, 80));
         document.addEventListener('mouseup', () => setTimeout(checkInputSelection, 10));
         document.addEventListener('keyup', () => setTimeout(checkInputSelection, 10));
       })();

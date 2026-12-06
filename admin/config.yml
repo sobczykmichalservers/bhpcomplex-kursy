@@ -16,6 +16,16 @@ media_libraries:
           width: 1600
           height: 1600
 
+field_defaults:
+  richtext:
+    editor_components:
+      - image
+      - table
+      - hr
+      - code-block
+      - kolor-tekstu
+      - marker-tekstu
+
 collections:
   # ==========================================
   # WSPÓLNE MATERIAŁY SZKOLENIOWE (UDT)

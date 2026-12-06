@@ -2642,29 +2642,81 @@ body,
   margin: 12px 0;
 }
 
-.rich-content .rich-table-wrap {
+.rich-table-wrap {
   width: 100%;
   overflow-x: auto;
   margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid var(--brd);
 }
 
-.rich-content .rich-table {
+.rich-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: .84rem;
+  font-size: .86rem;
+  line-height: 1.45;
 }
 
-.rich-content .rich-table th,
-.rich-content .rich-table td {
+.rich-table th,
+.rich-table td {
   border: 1px solid var(--brd);
-  padding: 7px 10px;
+  padding: 8px 11px;
   text-align: left;
+  vertical-align: middle;
 }
 
-.rich-content .rich-table th {
-  background: rgba(245, 184, 79, .12);
+.rich-table tr:first-child th {
+  border-top: none;
+}
+
+.rich-table tr:last-child td {
+  border-bottom: none;
+}
+
+.rich-table th:first-child,
+.rich-table td:first-child {
+  border-left: none;
+}
+
+.rich-table th:last-child,
+.rich-table td:last-child {
+  border-right: none;
+}
+
+.rich-table th {
+  background: rgba(245, 184, 79, .14);
   color: var(--accent);
   font-weight: 700;
+}
+
+.rich-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, .02);
+}
+
+[data-theme="light"] .rich-table-wrap {
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+[data-theme="light"] .rich-table th,
+[data-theme="light"] .rich-table td {
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+[data-theme="light"] .rich-table th {
+  background: rgba(245, 158, 11, 0.18);
+  color: #92400e;
+}
+
+[data-theme="light"] .rich-table tbody tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.025);
+}
+
+html[data-font="1"] .rich-table {
+  font-size: .95rem !important;
+}
+
+html[data-font="2"] .rich-table {
+  font-size: 1.04rem !important;
 }
 
 /* ═══════ PEŁNY PRZEGLĄD PYTAŃ PO EGZAMINIE UDT ═══════ */
