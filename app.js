@@ -187,7 +187,20 @@ function generateExam(allQs, cat) {
 }
 
 const CATS = {
-  'wozki-podnosnikowe': { label: 'Wózki widłowe podnośnikowe', desc: 'Obsługa wózków jezdniowych podnośnikowych', ic: 'fork_std' },
+  'wozki-podnosnikowe': {
+    label: 'Wózki widłowe (Stara formuła)',
+    cardLabel: 'Wózki widłowe podnośnikowe',
+    desc: 'Obsługa wózków jezdniowych podnośnikowych',
+    ic: 'fork_std',
+    hasFormulaChoice: true,
+    parentFormula: true
+  },
+  'wozki-podnosnikowe-2026': {
+    label: 'Wózki widłowe (Nowa formuła)',
+    desc: 'Obsługa wózków jezdniowych podnośnikowych — nowa formuła',
+    ic: 'fork_std',
+    parentFormula: true
+  },
   'wozki-specjalizowane': { label: 'Wózki widłowe specjalizowane', desc: 'Obsługa wózków jezdniowych specjalizowanych', ic: 'fork_spec' },
   'podesty': { label: 'Podesty ruchome przejezdne', desc: 'Obsługa podestów ruchomych przejezdnych', ic: 'platform' },
   'zurawie-przenosne': { label: 'Żurawie przenośne i przewoźne', desc: 'Obsługa żurawi HDS, przenośnych i przewoźnych', ic: 'crane_hds' },
@@ -552,7 +565,7 @@ function delAuth(c) {
       delete SESSION_AUTH_OK[c];
     } else {
       delete a['__udt__'];
-      for (const k of (GROUPS.udt ? GROUPS.udt.cats : [])) {
+      for (const k of Object.keys(CATS).filter(key => !isBhpCat(key))) {
         delete a[k];
         delete SESSION_AUTH_OK[k];
       }
@@ -650,7 +663,6 @@ async function verifyAuth(grp, cat, login, pass) {
 
 const Q_CACHE = {};
 const SESSION_AUTH_OK = {};
-let SHARED_UDT_MAT_CACHE = null;
 
 async function getQs(c) {
   if (Q_CACHE[c]) {
@@ -666,12 +678,14 @@ async function getQs(c) {
   const bhp = isBhpCat(c);
   const hasBhpMat = bhp && !(CATS[c] && CATS[c].examOnly);
   const cb = `?t=${Math.floor(Date.now() / 30000)}`;
-  // Wspólna kolekcja "Materiały szkoleniowe" dla wszystkich kursów UDT (data/udt_materialy.json z GitHub)
+  // Oddzielne "Materiały szkoleniowe" dla każdej kwalifikacji UDT (data/<kategoria>_materialy.json z GitHub)
   const udtMatPromise = bhp
     ? Promise.resolve({ items: [] })
-    : (SHARED_UDT_MAT_CACHE
-        ? Promise.resolve({ items: SHARED_UDT_MAT_CACHE })
-        : fetch(ghUrl('data/udt_materialy.json') + cb).then(r => r.ok ? r.json() : { items: [] }));
+    : fetch(ghUrl(`data/${c}_materialy.json`) + cb).then(r =>
+        r.ok
+          ? r.json()
+          : fetch(ghUrl('data/udt_materialy.json') + cb).then(r2 => r2.ok ? r2.json() : { items: [] })
+      );
 
   // Równoległe pobieranie plików naraz bezpośrednio z GitHub (0 zużycia transferu Firebase!)
   const [qRes, opRes, wiRes, matRes, setRes] = await Promise.allSettled([
@@ -708,7 +722,6 @@ async function getQs(c) {
 
   const opisy = normItems(dOp.items);
   const wiedza = normItems(dWi.items);
-  if (!bhp && wiedza.length > 0) SHARED_UDT_MAT_CACHE = wiedza;
   const materialy = normItems(dMat.items);
 
   const rules = {
@@ -765,6 +778,7 @@ const SLUG_TO_VIEW_BHP = {
 function buildRoutePath(v) {
   if (v === 'home' || (!S.group && !S.cat)) return '/';
   const grp = S.group || (S.cat ? (isBhpCat(S.cat) ? 'bhp' : 'udt') : null);
+  if (v === 'formula') return '/udt/wozki-wybor';
   if (v === 'subcats' || !S.cat) return grp ? `/${grp}` : '/';
   const base = `/${grp}/${S.cat}`;
   if (v === 'menu' || v === 'login') return base;
@@ -789,7 +803,9 @@ function go(v, pushHistory = true) {
   }
 
   // Title logic
-  if (S.cat && !['home', 'subcats'].includes(v)) {
+  if (v === 'formula') {
+    topTitle.innerHTML = 'Wózki widłowe podnośnikowe';
+  } else if (S.cat && !['home', 'subcats'].includes(v)) {
     topTitle.innerHTML = CATS[S.cat].label;
   } else if (v === 'subcats' && S.group) {
     topTitle.innerHTML = GROUPS[S.group].label;
@@ -804,9 +820,11 @@ function go(v, pushHistory = true) {
     topBk.style.display = '';
     topBk.onclick = () => {
       if (v === 'subcats') { S.group = null; S.cat = null; go('home'); }
+      else if (v === 'formula') { S.cat = null; go('subcats'); }
       else if (v === 'login' || v === 'menu') { 
+        const backToFormula = S.cat && CATS[S.cat] && CATS[S.cat].parentFormula;
         S.cat = null; 
-        go('subcats');
+        go(backToFormula ? 'formula' : 'subcats');
       }
       else {
         if (v === 'exam') {
@@ -833,7 +851,7 @@ function go(v, pushHistory = true) {
   }
 
   const m = {
-    home: vHome, subcats: vSubcats, login: vLogin, menu: vMenu, resume: vResume,
+    home: vHome, subcats: vSubcats, formula: vFormula, login: vLogin, menu: vMenu, resume: vResume,
     cheat: vCheat, train: vTrain, exam: vExam, signature: vSignature, result: vResult, clipboard: vClipboard,
     opisyList: vOpisyList, wiedzaList: vWiedzaList, materialyList: vMaterialyList, bhpList: vBhpList
   };
@@ -927,22 +945,98 @@ function vSubcats() {
     const d = document.createElement('div');
     d.className = 'crd crd--course' + (c.locked ? ' crd--locked' : ''); d.id = 'c-' + k;
     d.innerHTML = `<div class="crd__ic" data-ic="${c.ic}">${I[c.ic] || ''}</div>
-      <div class="crd__t">${c.label}</div>
+      <div class="crd__t">${c.cardLabel || c.label}</div>
       <div class="crd__d">${c.locked ? '🔒 Moduł w przygotowaniu' : c.desc}</div>
       <span class="crd__arr">${I.chR}</span>`;
     d.onclick = () => {
       if (c.locked) { alert('Moduł w przygotowaniu — wkrótce dostępne'); return; }
+      if (c.hasFormulaChoice) {
+        S.cat = null;
+        go('formula');
+        return;
+      }
       d.classList.add('crd--loading');
       pickCat(k);
     };
     d.onmouseenter = () => {
       // Prefetch danych kursu w tle przy najechaniu myszką
-      getQs(k);
+      if (c.hasFormulaChoice) {
+        getQs('wozki-podnosnikowe');
+        getQs('wozki-podnosnikowe-2026');
+      } else {
+        getQs(k);
+      }
     };
     g.appendChild(d);
     if (IC_FILES[c.ic] && !I[c.ic]) {
       loadSvg(d.querySelector('.crd__ic'), c.ic);
     }
+  }
+}
+
+// ═════════════════════════════════════════════════════════════
+// WIDOK 1c — Wybór formuły (Lewo: Stara formuła / Prawo: Nowa formuła)
+// ═════════════════════════════════════════════════════════════
+function vFormula() {
+  const oldCnt = S.catTotals['wozki-podnosnikowe'] || 245;
+  const newCnt = S.catTotals['wozki-podnosnikowe-2026'] || 527;
+
+  appEl.innerHTML = `<div class="formula-wrap">
+    <header class="hdr">
+      <h1 style="font-size:1.55rem">Wybierz <span class="a">formułę</span></h1>
+      <p>Wózki jezdniowe podnośnikowe z mechanicznym napędem podnoszenia</p>
+    </header>
+    <div class="grid grid--formula">
+      <div class="crd crd--formula" id="f-old">
+        <div class="formula-top">
+          <div class="crd__ic" data-ic="fork_std">${I.fork_std || ''}</div>
+          <span class="formula-badge formula-badge--old">Dotychczasowa baza</span>
+        </div>
+        <div class="crd__t">Stara formuła</div>
+        <div class="crd__d">Dotychczasowy zestaw pytań egzaminacyjnych UDT (<span id="f-old-cnt">${oldCnt}</span> pytań)</div>
+        <span class="crd__arr">${I.chR}</span>
+      </div>
+      <div class="crd crd--formula crd--formula-new" id="f-new">
+        <div class="formula-top">
+          <div class="crd__ic" data-ic="fork_std">${I.fork_std || ''}</div>
+          <span class="formula-badge formula-badge--new">Nowa baza pytań</span>
+        </div>
+        <div class="crd__t">Nowa formuła</div>
+        <div class="crd__d">Rozszerzony zestaw pytań egzaminacyjnych UDT (<span id="f-new-cnt">${newCnt}</span> pytań)</div>
+        <span class="crd__arr">${I.chR}</span>
+      </div>
+    </div>
+  </div>`;
+
+  const fOld = $('f-old');
+  const fNew = $('f-new');
+
+  if (!I.fork_std) {
+    loadSvg(fOld.querySelector('.crd__ic'), 'fork_std');
+    loadSvg(fNew.querySelector('.crd__ic'), 'fork_std');
+  }
+
+  fOld.onclick = () => {
+    fOld.classList.add('crd--loading');
+    pickCat('wozki-podnosnikowe');
+  };
+  fNew.onclick = () => {
+    fNew.classList.add('crd--loading');
+    pickCat('wozki-podnosnikowe-2026');
+  };
+
+  // Dograj w tle dokładne liczby pytań (jeśli nie były jeszcze w Q_CACHE)
+  if (!Q_CACHE['wozki-podnosnikowe']) {
+    getQs('wozki-podnosnikowe').then(qs => {
+      const el = $('f-old-cnt');
+      if (el && qs && qs.length) el.textContent = String(qs.length);
+    }).catch(() => {});
+  }
+  if (!Q_CACHE['wozki-podnosnikowe-2026']) {
+    getQs('wozki-podnosnikowe-2026').then(qs => {
+      const el = $('f-new-cnt');
+      if (el && qs && qs.length) el.textContent = String(qs.length);
+    }).catch(() => {});
   }
 }
 
@@ -2385,12 +2479,12 @@ function vOpisyList() {
 }
 
 function vWiedzaList() {
-  renderList("Materiały szkoleniowe", S.wiedza, CATS[S.cat].label, "Temat");
+  renderList("Materiały szkoleniowe", S.wiedza, CATS[S.cat].label, "Temat", true);
 }
 
 function vMaterialyList() {
   if (CATS[S.cat] && CATS[S.cat].examOnly) { go('menu', false); return; }
-  renderList("Materiały szkoleniowe", S.materialy, `${CATS[S.cat].label}${CATS[S.cat].desc ? ' — ' + CATS[S.cat].desc : ''}`, "Temat");
+  renderList("Materiały szkoleniowe", S.materialy, `${CATS[S.cat].label}${CATS[S.cat].desc ? ' — ' + CATS[S.cat].desc : ''}`, "Temat", true);
 }
 
 // ═════════════════════════════════════════════════════════════
@@ -2437,6 +2531,11 @@ async function restoreRouteFromUrl() {
   }
 
   S.group = grp;
+  if (grp === 'udt' && cat === 'wozki-wybor') {
+    S.cat = null;
+    go('formula', false);
+    return;
+  }
   if (!cat || !CATS[cat] || CATS[cat].locked) {
     S.cat = null;
     go('subcats', false);

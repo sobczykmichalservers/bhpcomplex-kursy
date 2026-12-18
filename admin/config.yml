@@ -28,34 +28,10 @@ field_defaults:
 
 collections:
   # ==========================================
-  # WSPÓLNE MATERIAŁY SZKOLENIOWE (UDT)
-  # ==========================================
-  - name: "udt-materialy"
-    label: "📚 UDT: Materiały szkoleniowe (Wspólne)"
-    media_folder: "/img/udt-materialy"
-    public_folder: "/img/udt-materialy"
-    files:
-      - name: "materialy"
-        label: "Materiały szkoleniowe (wszystkie kursy UDT)"
-        file: "data/udt_materialy.json"
-        fields:
-          - label: "Lista zagadnień (wyświetlana w każdym kursie UDT)"
-            name: "items"
-            widget: "list"
-            summary: "Pytanie: {{fields.question}}"
-            fields:
-              - { label: "ID (opcjonalnie)", name: "id", widget: "number", required: false }
-              - { label: "Pytanie / Zagadnienie", name: "question", widget: "string" }
-              - { label: "Odpowiedź / Opis (formatowanie tekstu, zdjęcia, listy - jak w Wordzie)", name: "answer", widget: "markdown", required: false }
-              - { label: "Zdjęcie główne pod pytaniem (opcjonalnie)", name: "image", widget: "image", required: false }
-              - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
-              - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
-
-  # ==========================================
-  # KURSY UDT (6 KATEGORII)
+  # KURSY UDT (WSZYSTKIE KWALIFIKACJE + STARA I NOWA FORMUŁA WÓZKÓW)
   # ==========================================
   - name: "wozki-podnosnikowe"
-    label: "🚜 UDT: Wózki widłowe podnośnikowe"
+    label: "🚜 UDT: Wózki widłowe podnośnikowe (Stara formuła)"
     media_folder: "/img/wozki-podnosnikowe"
     public_folder: "/img/wozki-podnosnikowe"
     files:
@@ -92,9 +68,91 @@ collections:
               - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
               - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
               - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
+      - name: "materialy"
+        label: "Materiały szkoleniowe"
+        file: "data/wozki-podnosnikowe_materialy.json"
+        fields:
+          - label: "Lista zagadnień (Materiały szkoleniowe)"
+            name: "items"
+            widget: "list"
+            summary: "Zagadnienie: {{fields.question}}"
+            fields:
+              - { label: "ID (opcjonalnie)", name: "id", widget: "number", required: false }
+              - { label: "Pytanie / Zagadnienie", name: "question", widget: "string" }
+              - { label: "Odpowiedź / Opis (formatowanie tekstu, zdjęcia, listy - jak w Wordzie)", name: "answer", widget: "markdown", required: false }
+              - { label: "Zdjęcie główne pod zagadnieniem (opcjonalnie)", name: "image", widget: "image", required: false }
+              - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
+              - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
+              - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
       - name: "exam"
         label: "Ustawienia Egzaminu"
         file: "data/wozki-podnosnikowe_ustawienia.json"
+        fields:
+          - label: "Pule losowania pytań (Suma musi dawać 15)"
+            name: "rules"
+            widget: "list"
+            fields:
+              - { label: "Ile pytań wylosować z tego zakresu?", name: "count", widget: "number" }
+              - { label: "Od pytania nr (ID)", name: "min", widget: "number" }
+              - { label: "Do pytania nr (ID)", name: "max", widget: "number" }
+
+  - name: "wozki-podnosnikowe-2026"
+    label: "🚜 UDT: Wózki widłowe podnośnikowe (Nowa formuła)"
+    media_folder: "/img/wozki-podnosnikowe-2026"
+    public_folder: "/img/wozki-podnosnikowe-2026"
+    files:
+      - name: "questions"
+        label: "Pytania Egzaminacyjne"
+        file: "data/wozki-podnosnikowe-2026.json"
+        fields:
+          - label: "Lista pytań"
+            name: "questions"
+            widget: "list"
+            summary: "Pytanie {{fields.id}}: {{fields.question}}"
+            fields:
+              - { label: "ID pytania (Numer)", name: "id", widget: "number" }
+              - { label: "Treść pytania", name: "question", widget: "text" }
+              - { label: "Zdjęcie (opcjonalnie)", name: "image", widget: "image", required: false }
+              - label: "Odpowiedzi (wpisz dokładnie 4: po kolei A, B, C, D)"
+                name: "options"
+                widget: "list"
+                field: { label: "Odpowiedź", name: "option", widget: "string" }
+              - { label: "Poprawna odpowiedź (1=A, 2=B, 3=C, 4=D)", name: "correct", widget: "number", min: 1, max: 4 }
+      - name: "opisy"
+        label: "Obsługa techniczna codzienna"
+        file: "data/wozki-podnosnikowe-2026_opisy.json"
+        fields:
+          - label: "Lista pytań (Obsługa techniczna codzienna)"
+            name: "items"
+            widget: "list"
+            summary: "Pytanie: {{fields.question}}"
+            fields:
+              - { label: "ID (opcjonalnie)", name: "id", widget: "number", required: false }
+              - { label: "Pytanie / Zagadnienie", name: "question", widget: "string" }
+              - { label: "Odpowiedź / Opis (formatowanie tekstu, zdjęcia, listy - jak w Wordzie)", name: "answer", widget: "markdown", required: false }
+              - { label: "Zdjęcie (opcjonalnie)", name: "image", widget: "image", required: false }
+              - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
+              - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
+              - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
+      - name: "materialy"
+        label: "Materiały szkoleniowe"
+        file: "data/wozki-podnosnikowe-2026_materialy.json"
+        fields:
+          - label: "Lista zagadnień (Materiały szkoleniowe)"
+            name: "items"
+            widget: "list"
+            summary: "Zagadnienie: {{fields.question}}"
+            fields:
+              - { label: "ID (opcjonalnie)", name: "id", widget: "number", required: false }
+              - { label: "Pytanie / Zagadnienie", name: "question", widget: "string" }
+              - { label: "Odpowiedź / Opis (formatowanie tekstu, zdjęcia, listy - jak w Wordzie)", name: "answer", widget: "markdown", required: false }
+              - { label: "Zdjęcie główne pod zagadnieniem (opcjonalnie)", name: "image", widget: "image", required: false }
+              - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
+              - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
+              - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
+      - name: "exam"
+        label: "Ustawienia Egzaminu"
+        file: "data/wozki-podnosnikowe-2026_ustawienia.json"
         fields:
           - label: "Pule losowania pytań (Suma musi dawać 15)"
             name: "rules"
@@ -139,6 +197,22 @@ collections:
               - { label: "Pytanie / Zagadnienie", name: "question", widget: "string" }
               - { label: "Odpowiedź / Opis (formatowanie tekstu, zdjęcia, listy - jak w Wordzie)", name: "answer", widget: "markdown", required: false }
               - { label: "Zdjęcie (opcjonalnie)", name: "image", widget: "image", required: false }
+              - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
+              - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
+              - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
+      - name: "materialy"
+        label: "Materiały szkoleniowe"
+        file: "data/wozki-specjalizowane_materialy.json"
+        fields:
+          - label: "Lista zagadnień (Materiały szkoleniowe)"
+            name: "items"
+            widget: "list"
+            summary: "Zagadnienie: {{fields.question}}"
+            fields:
+              - { label: "ID (opcjonalnie)", name: "id", widget: "number", required: false }
+              - { label: "Pytanie / Zagadnienie", name: "question", widget: "string" }
+              - { label: "Odpowiedź / Opis (formatowanie tekstu, zdjęcia, listy - jak w Wordzie)", name: "answer", widget: "markdown", required: false }
+              - { label: "Zdjęcie główne pod zagadnieniem (opcjonalnie)", name: "image", widget: "image", required: false }
               - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
               - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
               - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
@@ -192,6 +266,22 @@ collections:
               - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
               - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
               - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
+      - name: "materialy"
+        label: "Materiały szkoleniowe"
+        file: "data/podesty_materialy.json"
+        fields:
+          - label: "Lista zagadnień (Materiały szkoleniowe)"
+            name: "items"
+            widget: "list"
+            summary: "Zagadnienie: {{fields.question}}"
+            fields:
+              - { label: "ID (opcjonalnie)", name: "id", widget: "number", required: false }
+              - { label: "Pytanie / Zagadnienie", name: "question", widget: "string" }
+              - { label: "Odpowiedź / Opis (formatowanie tekstu, zdjęcia, listy - jak w Wordzie)", name: "answer", widget: "markdown", required: false }
+              - { label: "Zdjęcie główne pod zagadnieniem (opcjonalnie)", name: "image", widget: "image", required: false }
+              - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
+              - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
+              - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
       - name: "exam"
         label: "Ustawienia Egzaminu"
         file: "data/podesty_ustawienia.json"
@@ -239,6 +329,22 @@ collections:
               - { label: "Pytanie / Zagadnienie", name: "question", widget: "string" }
               - { label: "Odpowiedź / Opis (formatowanie tekstu, zdjęcia, listy - jak w Wordzie)", name: "answer", widget: "markdown", required: false }
               - { label: "Zdjęcie (opcjonalnie)", name: "image", widget: "image", required: false }
+              - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
+              - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
+              - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
+      - name: "materialy"
+        label: "Materiały szkoleniowe"
+        file: "data/suwnice_materialy.json"
+        fields:
+          - label: "Lista zagadnień (Materiały szkoleniowe)"
+            name: "items"
+            widget: "list"
+            summary: "Zagadnienie: {{fields.question}}"
+            fields:
+              - { label: "ID (opcjonalnie)", name: "id", widget: "number", required: false }
+              - { label: "Pytanie / Zagadnienie", name: "question", widget: "string" }
+              - { label: "Odpowiedź / Opis (formatowanie tekstu, zdjęcia, listy - jak w Wordzie)", name: "answer", widget: "markdown", required: false }
+              - { label: "Zdjęcie główne pod zagadnieniem (opcjonalnie)", name: "image", widget: "image", required: false }
               - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
               - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
               - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
@@ -292,6 +398,22 @@ collections:
               - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
               - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
               - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
+      - name: "materialy"
+        label: "Materiały szkoleniowe"
+        file: "data/zurawie-przenosne_materialy.json"
+        fields:
+          - label: "Lista zagadnień (Materiały szkoleniowe)"
+            name: "items"
+            widget: "list"
+            summary: "Zagadnienie: {{fields.question}}"
+            fields:
+              - { label: "ID (opcjonalnie)", name: "id", widget: "number", required: false }
+              - { label: "Pytanie / Zagadnienie", name: "question", widget: "string" }
+              - { label: "Odpowiedź / Opis (formatowanie tekstu, zdjęcia, listy - jak w Wordzie)", name: "answer", widget: "markdown", required: false }
+              - { label: "Zdjęcie główne pod zagadnieniem (opcjonalnie)", name: "image", widget: "image", required: false }
+              - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
+              - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
+              - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
       - name: "exam"
         label: "Ustawienia Egzaminu"
         file: "data/zurawie-przenosne_ustawienia.json"
@@ -339,6 +461,22 @@ collections:
               - { label: "Pytanie / Zagadnienie", name: "question", widget: "string" }
               - { label: "Odpowiedź / Opis (formatowanie tekstu, zdjęcia, listy - jak w Wordzie)", name: "answer", widget: "markdown", required: false }
               - { label: "Zdjęcie (opcjonalnie)", name: "image", widget: "image", required: false }
+              - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
+              - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
+              - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }
+      - name: "materialy"
+        label: "Materiały szkoleniowe"
+        file: "data/zurawie-samojezdne_materialy.json"
+        fields:
+          - label: "Lista zagadnień (Materiały szkoleniowe)"
+            name: "items"
+            widget: "list"
+            summary: "Zagadnienie: {{fields.question}}"
+            fields:
+              - { label: "ID (opcjonalnie)", name: "id", widget: "number", required: false }
+              - { label: "Pytanie / Zagadnienie", name: "question", widget: "string" }
+              - { label: "Odpowiedź / Opis (formatowanie tekstu, zdjęcia, listy - jak w Wordzie)", name: "answer", widget: "markdown", required: false }
+              - { label: "Zdjęcie główne pod zagadnieniem (opcjonalnie)", name: "image", widget: "image", required: false }
               - { label: "Plik PDF (opcjonalnie)", name: "file", widget: "file", required: false, accept: ".pdf,application/pdf" }
               - { label: "Nagranie lektora (opcjonalnie) — dowolny format audio, automatycznie zmniejszane do lekkiego MP3", name: "audio", widget: "file", required: false, accept: "audio/*" }
               - { label: "Link do wideo / strony (opcjonalnie)", name: "link", widget: "string", required: false }

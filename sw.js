@@ -5,14 +5,14 @@
    Zmień CACHE_VER przy każdym deployu kodu, aby wymusić odświeżenie.
    ═══════════════════════════════════════════════════════════════ */
 
-const CACHE_VER = 'udt-v79';
+const CACHE_VER = 'udt-v80';
 
 // Pliki powłoki aplikacji (HTML/CSS/JS) z Firebase; wszystkie treści (JSON, zdjęcia, ikony, PDF) idą bezpośrednio z GitHub
 const PRECACHE = [
   '/',
   '/index.html',
-  '/style.css?v=79',
-  '/app.js?v=79'
+  '/style.css?v=80',
+  '/app.js?v=80'
 ];
 
 // ─── INSTALL: Precache kluczowych plików ────────────────────
