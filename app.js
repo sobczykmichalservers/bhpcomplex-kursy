@@ -495,7 +495,7 @@ lbVp.addEventListener('wheel', e => {
   zoomAt(Z.s + delta, e.clientX, e.clientY);
 }, { passive: false });
 
-// ─── LOCAL STORAGE (auth globalne dla UDT + per moduł dla BHP) ───
+// ─── LOCAL STORAGE (logowanie oddzielnie per każda kwalifikacja UDT i moduł BHP) ───
 const LS_AUTH_TS = 'udt_auth_ts';
 const AUTH_TTL_MS = 12 * 60 * 60 * 1000; // 12 godzin bez ponownego odpytywania Firebase
 
@@ -504,7 +504,13 @@ function getAuthMap() {
     const raw = localStorage.getItem(LS_AUTH);
     if (!raw) return {};
     const a = JSON.parse(raw);
-    return (typeof a === 'object' && a !== null) ? a : {};
+    if (typeof a !== 'object' || a === null) return {};
+    // Usuń stary globalny klucz __udt__, aby logowanie działało ściśle osobno dla każdego kursu
+    if ('__udt__' in a) {
+      delete a['__udt__'];
+      localStorage.setItem(LS_AUTH, JSON.stringify(a));
+    }
+    return a;
   } catch {
     return {};
   }
@@ -513,44 +519,36 @@ function getAuthMap() {
 function getAuth(c) {
   const a = getAuthMap();
   if (!c) return a;
-  if (isBhpCat(c)) return a[c] || '';
-  // Wszystkie kursy UDT współdzielą jedno hasło globalne (__udt__)
-  return a['__udt__'] || a[c] || '';
+  return a[c] || SESSION_AUTH_OK[c] || '';
 }
 
 function setAuth(c, p) {
+  if (!c) return;
   const a = getAuthMap();
-  if (isBhpCat(c)) {
-    a[c] = p;
-  } else {
-    a['__udt__'] = p;
-    if (c) a[c] = p;
-  }
+  a[c] = p;
   localStorage.setItem(LS_AUTH, JSON.stringify(a));
   markAuthVerified(c, p);
 }
 
 function markAuthVerified(c, p) {
-  const key = isBhpCat(c) ? c : '__udt__';
-  SESSION_AUTH_OK[key] = p;
-  if (c) SESSION_AUTH_OK[c] = p;
+  if (!c) return;
+  SESSION_AUTH_OK[c] = p;
   try {
     const ts = JSON.parse(localStorage.getItem(LS_AUTH_TS) || '{}');
-    ts[key] = { p, t: Date.now() };
+    delete ts['__udt__'];
+    ts[c] = { p, t: Date.now() };
     localStorage.setItem(LS_AUTH_TS, JSON.stringify(ts));
   } catch {}
 }
 
 function isAuthRecentlyVerified(c, p) {
-  if (!p) return false;
-  const key = isBhpCat(c) ? c : '__udt__';
-  if (SESSION_AUTH_OK[key] === p || SESSION_AUTH_OK[c] === p) return true;
+  if (!c || !p) return false;
+  if (SESSION_AUTH_OK[c] === p) return true;
   try {
     const ts = JSON.parse(localStorage.getItem(LS_AUTH_TS) || '{}');
-    const entry = ts[key];
+    const entry = ts[c];
     if (entry && entry.p === p && (Date.now() - entry.t) < AUTH_TTL_MS) {
-      SESSION_AUTH_OK[key] = p;
-      if (c) SESSION_AUTH_OK[c] = p;
+      SESSION_AUTH_OK[c] = p;
       return true;
     }
   } catch {}
@@ -560,21 +558,15 @@ function isAuthRecentlyVerified(c, p) {
 function delAuth(c) {
   if (c) {
     const a = getAuthMap();
-    if (isBhpCat(c)) {
-      delete a[c];
-      delete SESSION_AUTH_OK[c];
-    } else {
-      delete a['__udt__'];
-      for (const k of Object.keys(CATS).filter(key => !isBhpCat(key))) {
-        delete a[k];
-        delete SESSION_AUTH_OK[k];
-      }
-      delete SESSION_AUTH_OK['__udt__'];
-    }
+    delete a[c];
+    delete a['__udt__'];
+    delete SESSION_AUTH_OK[c];
+    delete SESSION_AUTH_OK['__udt__'];
     localStorage.setItem(LS_AUTH, JSON.stringify(a));
     try {
       const ts = JSON.parse(localStorage.getItem(LS_AUTH_TS) || '{}');
-      delete ts[isBhpCat(c) ? c : '__udt__'];
+      delete ts[c];
+      delete ts['__udt__'];
       localStorage.setItem(LS_AUTH_TS, JSON.stringify(ts));
     } catch {}
   } else {
@@ -1116,8 +1108,8 @@ function vLogin() {
       </div>
     `;
   } else {
-    // Ukryte pole username dla menedżerów haseł w przeglądarce
-    loginHtml = `<input type="text" name="username" value="kursant-udt" autocomplete="username" style="display:none" aria-hidden="true" tabindex="-1"/>`;
+    // Osobne ukryte pole username per kurs, aby przeglądarka nie podpowiadała/uzupełniała automatycznie w innych kursach
+    loginHtml = `<input type="text" name="username" value="kursant-${S.cat}" autocomplete="username" style="display:none" aria-hidden="true" tabindex="-1"/>`;
   }
 
   appEl.innerHTML = `<div>
