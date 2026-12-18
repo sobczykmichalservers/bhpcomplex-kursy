@@ -516,39 +516,48 @@ function getAuthMap() {
   }
 }
 
+function authCatKey(c) {
+  if (c === 'wozki-podnosnikowe-2026' || c === 'wozki-wybor') return 'wozki-podnosnikowe';
+  return c;
+}
+
 function getAuth(c) {
   const a = getAuthMap();
   if (!c) return a;
-  return a[c] || SESSION_AUTH_OK[c] || '';
+  const k = authCatKey(c);
+  return a[k] || SESSION_AUTH_OK[k] || '';
 }
 
 function setAuth(c, p) {
   if (!c) return;
+  const k = authCatKey(c);
   const a = getAuthMap();
-  a[c] = p;
+  a[k] = p;
   localStorage.setItem(LS_AUTH, JSON.stringify(a));
-  markAuthVerified(c, p);
+  markAuthVerified(k, p);
 }
 
 function markAuthVerified(c, p) {
   if (!c) return;
-  SESSION_AUTH_OK[c] = p;
+  const k = authCatKey(c);
+  SESSION_AUTH_OK[k] = p;
   try {
     const ts = JSON.parse(localStorage.getItem(LS_AUTH_TS) || '{}');
     delete ts['__udt__'];
-    ts[c] = { p, t: Date.now() };
+    ts[k] = { p, t: Date.now() };
     localStorage.setItem(LS_AUTH_TS, JSON.stringify(ts));
   } catch {}
 }
 
 function isAuthRecentlyVerified(c, p) {
   if (!c || !p) return false;
-  if (SESSION_AUTH_OK[c] === p) return true;
+  const k = authCatKey(c);
+  if (SESSION_AUTH_OK[k] === p) return true;
   try {
     const ts = JSON.parse(localStorage.getItem(LS_AUTH_TS) || '{}');
-    const entry = ts[c];
+    const entry = ts[k];
     if (entry && entry.p === p && (Date.now() - entry.t) < AUTH_TTL_MS) {
-      SESSION_AUTH_OK[c] = p;
+      SESSION_AUTH_OK[k] = p;
       return true;
     }
   } catch {}
@@ -557,15 +566,22 @@ function isAuthRecentlyVerified(c, p) {
 
 function delAuth(c) {
   if (c) {
+    const k = authCatKey(c);
     const a = getAuthMap();
+    delete a[k];
     delete a[c];
+    if (k === 'wozki-podnosnikowe') delete a['wozki-podnosnikowe-2026'];
     delete a['__udt__'];
+    delete SESSION_AUTH_OK[k];
     delete SESSION_AUTH_OK[c];
+    if (k === 'wozki-podnosnikowe') delete SESSION_AUTH_OK['wozki-podnosnikowe-2026'];
     delete SESSION_AUTH_OK['__udt__'];
     localStorage.setItem(LS_AUTH, JSON.stringify(a));
     try {
       const ts = JSON.parse(localStorage.getItem(LS_AUTH_TS) || '{}');
+      delete ts[k];
       delete ts[c];
+      if (k === 'wozki-podnosnikowe') delete ts['wozki-podnosnikowe-2026'];
       delete ts['__udt__'];
       localStorage.setItem(LS_AUTH_TS, JSON.stringify(ts));
     } catch {}
@@ -770,7 +786,7 @@ const SLUG_TO_VIEW_BHP = {
 function buildRoutePath(v) {
   if (v === 'home' || (!S.group && !S.cat)) return '/';
   const grp = S.group || (S.cat ? (isBhpCat(S.cat) ? 'bhp' : 'udt') : null);
-  if (v === 'formula') return '/udt/wozki-wybor';
+  if (v === 'formula' || (v === 'login' && S.pendingView === 'formula')) return '/udt/wozki-wybor';
   if (v === 'subcats' || !S.cat) return grp ? `/${grp}` : '/';
   const base = `/${grp}/${S.cat}`;
   if (v === 'menu' || v === 'login') return base;
@@ -795,7 +811,7 @@ function go(v, pushHistory = true) {
   }
 
   // Title logic
-  if (v === 'formula') {
+  if (v === 'formula' || (v === 'login' && S.pendingView === 'formula')) {
     topTitle.innerHTML = 'Wózki widłowe podnośnikowe';
   } else if (S.cat && !['home', 'subcats'].includes(v)) {
     topTitle.innerHTML = CATS[S.cat].label;
@@ -812,8 +828,12 @@ function go(v, pushHistory = true) {
     topBk.style.display = '';
     topBk.onclick = () => {
       if (v === 'subcats') { S.group = null; S.cat = null; go('home'); }
-      else if (v === 'formula') { S.cat = null; go('subcats'); }
-      else if (v === 'login' || v === 'menu') { 
+      else if (v === 'formula' || v === 'login') {
+        S.pendingView = null;
+        S.cat = null;
+        go('subcats');
+      }
+      else if (v === 'menu') { 
         const backToFormula = S.cat && CATS[S.cat] && CATS[S.cat].parentFormula;
         S.cat = null; 
         go(backToFormula ? 'formula' : 'subcats');
@@ -829,12 +849,12 @@ function go(v, pushHistory = true) {
   }
 
   // Wyloguj (Logout) logic
-  if (['menu', 'cheat', 'train', 'resume', 'exam', 'signature', 'result', 'clipboard', 'opisyList', 'wiedzaList', 'materialyList', 'bhpList'].includes(v)) {
+  if (['formula', 'menu', 'cheat', 'train', 'resume', 'exam', 'signature', 'result', 'clipboard', 'opisyList', 'wiedzaList', 'materialyList', 'bhpList'].includes(v)) {
     topLo.style.display = '';
     topLo.onclick = () => {
       clearAuthListener();
       if (S.eInt) { clearInterval(S.eInt); S.eInt = null; }
-      delAuth(S.cat);
+      delAuth(v === 'formula' ? 'wozki-podnosnikowe' : S.cat);
       S.cat = null;
       go('subcats');
     };
@@ -942,12 +962,11 @@ function vSubcats() {
       <span class="crd__arr">${I.chR}</span>`;
     d.onclick = () => {
       if (c.locked) { alert('Moduł w przygotowaniu — wkrótce dostępne'); return; }
+      d.classList.add('crd--loading');
       if (c.hasFormulaChoice) {
-        S.cat = null;
-        go('formula');
+        pickForkliftFormula();
         return;
       }
-      d.classList.add('crd--loading');
       pickCat(k);
     };
     d.onmouseenter = () => {
@@ -1042,6 +1061,34 @@ function applyRestoredSubstate(k, targetView) {
   }
 }
 
+async function pickForkliftFormula(pushHistory = true) {
+  S.group = 'udt';
+  const authKey = 'wozki-podnosnikowe';
+  const sv = getAuth(authKey);
+  if (sv) {
+    try {
+      const authOk = isAuthRecentlyVerified(authKey, sv)
+        ? true
+        : await verifyAuth('udt', authKey, null, sv);
+      if (authOk) {
+        markAuthVerified(authKey, sv);
+        S.cat = null;
+        go('formula', pushHistory);
+        return;
+      }
+    } catch (e) {
+      // Brak połączenia — wpuść na podstawie zapisanego auth
+      S.cat = null;
+      go('formula', pushHistory);
+      return;
+    }
+    delAuth(authKey);
+  }
+  S.cat = 'wozki-podnosnikowe';
+  S.pendingView = 'formula';
+  go('login', pushHistory);
+}
+
 async function pickCat(k, targetView = 'menu', pushHistory = true) {
   S.cat = k;
   S.group = isBhpCat(k) ? 'bhp' : 'udt';
@@ -1099,6 +1146,7 @@ function vLogin() {
   const c = CATS[S.cat];
   const isBhp = S.group === 'bhp' || isBhpCat(S.cat);
   const savedBhpLgn = isBhp ? (localStorage.getItem('udt_bhp_lgn_' + S.cat) || '') : '';
+  const loginHeading = (S.pendingView === 'formula' && c.cardLabel) ? c.cardLabel : c.label;
   
   let loginHtml = '';
   if (isBhp) {
@@ -1108,13 +1156,13 @@ function vLogin() {
       </div>
     `;
   } else {
-    // Osobne ukryte pole username per kurs, aby przeglądarka nie podpowiadała/uzupełniała automatycznie w innych kursach
-    loginHtml = `<input type="text" name="username" value="kursant-${S.cat}" autocomplete="username" style="display:none" aria-hidden="true" tabindex="-1"/>`;
+    // Osobne ukryte pole username per kwalifikacja, aby przeglądarka nie podpowiadała/uzupełniała automatycznie w innych kursach
+    loginHtml = `<input type="text" name="username" value="kursant-${authCatKey(S.cat)}" autocomplete="username" style="display:none" aria-hidden="true" tabindex="-1"/>`;
   }
 
   appEl.innerHTML = `<div>
     <form class="lbox" id="login-form" style="margin-top:0" autocomplete="on" onsubmit="return false">
-      <h2>${c.label}</h2>
+      <h2>${loginHeading}</h2>
       ${isBhp && c.desc ? `<p style="margin-top:4px;margin-bottom:6px;font-weight:600;color:var(--txt)">${c.desc}</p>` : ''}
       <p>${isBhp ? 'Zaloguj się na swoje konto' : 'Wpisz hasło otrzymane od instruktora'}</p>
       ${loginHtml}
@@ -1182,9 +1230,14 @@ function vLogin() {
           markAuthVerified(S.cat, authKey);
         }
         if (isBhp) S.studentLogin = lVal;
-        await getQs(S.cat);
         const dest = S.pendingView || 'menu';
         S.pendingView = null;
+        if (dest === 'formula') {
+          S.cat = null;
+          go('formula');
+          return;
+        }
+        await getQs(S.cat);
         applyRestoredSubstate(S.cat, dest);
         go(dest);
       } else {
@@ -2524,8 +2577,7 @@ async function restoreRouteFromUrl() {
 
   S.group = grp;
   if (grp === 'udt' && cat === 'wozki-wybor') {
-    S.cat = null;
-    go('formula', false);
+    await pickForkliftFormula(false);
     return;
   }
   if (!cat || !CATS[cat] || CATS[cat].locked) {
