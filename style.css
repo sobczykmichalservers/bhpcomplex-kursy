@@ -3310,6 +3310,20 @@ html[data-font="2"] .modes--udt .mbtn__d {
   border-color: rgba(5, 150, 105, .38);
 }
 
+.crd__head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.crd__formula-tag {
+  margin-top: -4px;
+  font-size: .7rem;
+  padding: 4px 9px;
+}
+
+
 
 
 

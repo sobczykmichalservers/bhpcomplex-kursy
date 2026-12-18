@@ -190,7 +190,7 @@ const CATS = {
   'wozki-podnosnikowe': {
     label: 'Wózki widłowe (Stara formuła)',
     cardLabel: 'Wózki widłowe podnośnikowe',
-    desc: 'Obsługa wózków jezdniowych podnośnikowych',
+    desc: 'Obsługa wózków jezdniowych podnośnikowych (stara i nowa formuła)',
     ic: 'fork_std',
     hasFormulaChoice: true,
     parentFormula: true
@@ -956,7 +956,13 @@ function vSubcats() {
     const c = CATS[k];
     const d = document.createElement('div');
     d.className = 'crd crd--course' + (c.locked ? ' crd--locked' : ''); d.id = 'c-' + k;
-    d.innerHTML = `<div class="crd__ic" data-ic="${c.ic}">${I[c.ic] || ''}</div>
+    const topVisual = c.hasFormulaChoice
+      ? `<div class="crd__head-row">
+           <div class="crd__ic" data-ic="${c.ic}">${I[c.ic] || ''}</div>
+           <span class="formula-badge formula-badge--new crd__formula-tag">2 formuły: Stara i Nowa</span>
+         </div>`
+      : `<div class="crd__ic" data-ic="${c.ic}">${I[c.ic] || ''}</div>`;
+    d.innerHTML = `${topVisual}
       <div class="crd__t">${c.cardLabel || c.label}</div>
       <div class="crd__d">${c.locked ? '🔒 Moduł w przygotowaniu' : c.desc}</div>
       <span class="crd__arr">${I.chR}</span>`;
