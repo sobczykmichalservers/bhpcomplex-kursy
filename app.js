@@ -1007,7 +1007,7 @@ function vFormula() {
       <div class="crd crd--formula" id="f-old">
         <div class="formula-top">
           <div class="crd__ic" data-ic="fork_std">${I.fork_std || ''}</div>
-          <span class="formula-badge formula-badge--old">Dotychczasowa baza</span>
+          <span class="formula-badge formula-badge--old">Stara baza pytań</span>
         </div>
         <div class="crd__t">Stara formuła</div>
         <div class="crd__d">Dotychczasowy zestaw pytań egzaminacyjnych UDT (<span id="f-old-cnt">${oldCnt}</span> pytań)</div>
@@ -1016,7 +1016,7 @@ function vFormula() {
       <div class="crd crd--formula crd--formula-new" id="f-new">
         <div class="formula-top">
           <div class="crd__ic" data-ic="fork_std">${I.fork_std || ''}</div>
-          <span class="formula-badge formula-badge--new">Nowa baza pytań</span>
+          <span class="formula-badge formula-badge--new formula-badge--hero">Nowa baza pytań</span>
         </div>
         <div class="crd__t">Nowa formuła</div>
         <div class="crd__d">Rozszerzony zestaw pytań egzaminacyjnych UDT (<span id="f-new-cnt">${newCnt}</span> pytań)</div>
