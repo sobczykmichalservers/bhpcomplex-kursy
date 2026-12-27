@@ -30,11 +30,11 @@
       "image": "",
       "options": [
         "Pracownik",
-        "Pracodawca",
         "NFZ",
-        "Badania wstępne opłaca zawsze pracownik, pozostałe pracodawca"
+        "Badania wstępne opłaca zawsze pracownik, pozostałe pracodawca",
+        "Pracodawca"
       ],
-      "correct": 2
+      "correct": 4
     },
     {
       "id": 4,
