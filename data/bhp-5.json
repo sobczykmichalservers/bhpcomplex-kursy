@@ -107,6 +107,18 @@
         "Wyłącznie prace administracyjne."
       ],
       "correct": 2
+    },
+    {
+      "id": 10,
+      "question": "Które drogi wchłaniania czynnika chemicznego należy rozpatrywać w ocenie ryzyka?",
+      "image": "",
+      "options": [
+        "Wyłącznie inhalacyjną.",
+        "Wyłącznie skórną.",
+        "Inhalacyjną, skórną, pokarmową i pozajelitową.",
+        "Wyłącznie przez słuch."
+      ],
+      "correct": 3
     }
   ]
 }
