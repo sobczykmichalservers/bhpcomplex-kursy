@@ -95,6 +95,18 @@
         "Uwzględniając m.in. natężenie, równomierność, olśnienie, kontrast i charakter zadania wzrokowego."
       ],
       "correct": 4
+    },
+    {
+      "id": 9,
+      "question": "Które z poniższych prac/procesów jest wskazane w polskim wykazie procesów o działaniu rakotwórczym lub mutagennym?",
+      "image": "",
+      "options": [
+        "Prace biurowe przy komputerze.",
+        "Prace związane z narażeniem na respirabilną krystaliczną krzemionkę powstającą podczas pracy.",
+        "Każde przemieszczanie się po hali.",
+        "Wyłącznie prace administracyjne."
+      ],
+      "correct": 2
     }
   ]
 }
