@@ -1,3 +1,76 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "id": 1,
+      "question": "Kto, zgodnie z art. 207 Kodeksu pracy, ponosi podstawową odpowiedzialność za stan bezpieczeństwa i higieny pracy w zakładzie?",
+      "image": "",
+      "options": [
+        "Służba BHP",
+        "Społeczny inspektor pracy",
+        "Prokurent",
+        "Pracodawca."
+      ],
+      "correct": 4
+    },
+    {
+      "id": 2,
+      "question": "Kiedy pracownik może powstrzymać się od wykonywania pracy na podstawie art. 210 KP?",
+      "image": "",
+      "options": [
+        "Gdy zadanie jest dla niego nieprzyjemne",
+        "Gdy polecenie zmienia zwykłą kolejność czynności",
+        "Gdy warunki stwarzają bezpośrednie zagrożenie dla jego zdrowia lub życia albo praca grozi takim niebezpieczeństwem innym osobom, z niezwłocznym zawiadomieniem przełożonego.",
+        "Zawsze, gdy nie zgadza się z oceną ryzyka"
+      ],
+      "correct": 3
+    },
+    {
+      "id": 3,
+      "question": "Jak często, co do zasady, prowadzi się szkolenie okresowe kadry inżynieryjno-technicznej?",
+      "image": "",
+      "options": [
+        "Co 2 lata",
+        "Co 3 lata",
+        "Nie rzadziej niż co 5 lat.",
+        "Zależy od rodzaju branży"
+      ],
+      "correct": 3
+    },
+    {
+      "id": 4,
+      "question": "Kto sporządza plan BIOZ na budowie, jeżeli występuje ustawowy obowiązek jego sporządzenia?",
+      "image": "",
+      "options": [
+        "Może zrobić to każdy pracownik budowy",
+        "Wyłącznie pracownik służby BHP",
+        "Inwestor",
+        "Kierownik budowy."
+      ],
+      "correct": 4
+    },
+    {
+      "id": 5,
+      "question": "Co oznacza oznakowanie CE na maszynie objętej przepisami harmonizacyjnymi?",
+      "image": "/img/bhp-5/Ce.webp",
+      "options": [
+        "Niezależny certyfikat jakości wydany zawsze przez UDT",
+        "Że maszyna może być eksploatowana wyłącznie poza UE",
+        "Deklarację producenta, że produkt spełnia mające zastosowanie wymagania UE i przeszedł właściwą procedurę oceny zgodności.",
+        "Że maszyna ma gwarancję tylko na terenie UE."
+      ],
+      "correct": 3
+    },
+    {
+      "id": 6,
+      "question": "Który organ jest właściwy do nadzoru nad urządzeniami technicznymi objętymi dozorem technicznym?",
+      "image": "",
+      "options": [
+        "Nadzór budowlany",
+        "Wyższy Urząd Górniczy",
+        "Instytut Mechanizacji Budownictwa i Górnictwa Skalnego",
+        "Urząd Dozoru Technicznego"
+      ],
+      "correct": 4
+    }
+  ]
 }
