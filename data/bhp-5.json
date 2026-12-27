@@ -83,6 +83,18 @@
         "Wartość określaną tylko dla czynników biologicznych."
       ],
       "correct": 2
+    },
+    {
+      "id": 8,
+      "question": "Jak należy oceniać oświetlenie stanowiska pracy?",
+      "image": "",
+      "options": [
+        "Wyłącznie poprzez sprawdzenie mocy źródeł światła.",
+        "Tylko na podstawie opinii pracownika.",
+        "Wyłącznie przez pomiar średniego natężenia oświetlenia w środku pomieszczenia.",
+        "Uwzględniając m.in. natężenie, równomierność, olśnienie, kontrast i charakter zadania wzrokowego."
+      ],
+      "correct": 4
     }
   ]
 }
