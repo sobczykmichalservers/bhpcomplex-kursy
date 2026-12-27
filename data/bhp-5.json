@@ -119,6 +119,18 @@
         "Wyłącznie przez słuch."
       ],
       "correct": 3
+    },
+    {
+      "id": 11,
+      "question": "Kto co do zasady wykonuje badania i pomiary czynników szkodliwych dla zdrowia?",
+      "image": "",
+      "options": [
+        "Dowolna osoba bez wymaganych kompetencji i aparatury.",
+        "Wyłącznie pracownik narażony.",
+        "Laboratorium posiadające akredytację w danym zakresie; w przypadku braku takiego laboratorium stosuje się ustawowe rozwiązania zastępcze.",
+        "Producent maszyny, bez potrzeby weryfikacji warunków pracy."
+      ],
+      "correct": 3
     }
   ]
 }
