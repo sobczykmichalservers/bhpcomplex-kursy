@@ -71,6 +71,18 @@
         "Urząd Dozoru Technicznego"
       ],
       "correct": 4
+    },
+    {
+      "id": 7,
+      "question": "Co oznacza NDS dla czynnika chemicznego lub pyłowego?",
+      "image": "",
+      "options": [
+        "Maksymalne stężenie, którego nie wolno przekroczyć w żadnym momencie.",
+        "Średnią ważoną wartość stężenia odniesioną do 8-godzinnego dobowego i przeciętnego tygodniowego wymiaru czasu pracy",
+        "Stężenie dopuszczalne wyłącznie przez 15 minut.",
+        "Wartość określaną tylko dla czynników biologicznych."
+      ],
+      "correct": 2
     }
   ]
 }
