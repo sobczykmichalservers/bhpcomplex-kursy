@@ -71,6 +71,14 @@
       "image": "",
       "file": "",
       "link": ""
+    },
+    {
+      "id": null,
+      "question": "10. LISTA KONTROLNA DLA KADRY INŻYNIERYJNO-TECHNICZNEJ",
+      "answer": "Poniższa lista jest przykładowa i może być używana podczas przeglądu projektu, zmiany technologii, zakupu maszyny, modernizacji stanowiska lub przygotowania inwestycji. Nie zastępuje szczegółowej listy wynikającej z przepisów branżowych.\n\n**Przed zatwierdzeniem projektu lub rozwiązania technicznego**\n\n☐  Czy wskazano przeznaczenie, ograniczenia i warunki użytkowania rozwiązania?\n\n☐  Czy zidentyfikowano zagrożenia dla wszystkich istotnych faz cyklu życia?\n\n☐  Czy przeprowadzono koordynację międzybranżową i zweryfikowano dostęp serwisowy?\n\n☐  Czy rozwiązania ochronne dobierano zgodnie z hierarchią redukcji ryzyka?\n\n☐  Czy dokumentacja zawiera wymagane uzgodnienia, informację BIOZ lub dane dla planu BIOZ, jeśli dotyczy?\n\n**Przy zakupie, integracji lub modyfikacji maszyny**\n\n☐  Czy ustalono właściwy reżim prawny i datę wprowadzenia do obrotu lub oddania do użytku?\n\n☐  Czy dostępne są wymagane oznakowania, deklaracje, instrukcje i dokumentacja?\n\n☐  Czy oceniono ryzyko całej konfiguracji, w tym integracji z innymi maszynami?\n\n☐  Czy zabezpieczenia, sterowanie, osłony i funkcje bezpieczeństwa są odpowiednie do ryzyka?\n\n☐  Czy ustalono zasady przeglądów, konserwacji, upoważniania i szkolenia użytkowników?\n\n**Przy przygotowaniu pomieszczeń i stanowisk**\n\n☐  Czy zapewniono wymaganą wolną przestrzeń, wysokość, drogi i bezpieczny dostęp?\n\n☐  Czy oświetlenie, wentylacja, temperatura i warunki akustyczne odpowiadają pracy?\n\n☐  Czy zaplecze higieniczno-sanitarne odpowiada liczbie i rodzajowi pracowników?\n\n☐  Czy oddzielono ruch pieszy i transport, oznakowano zagrożenia oraz utrzymano drożność ewakuacji?\n\n☐  Czy zaplanowano gospodarkę odpadami, utrzymanie czystości i bezpieczną obsługę instalacji?\n\n**Przed rozpoczęciem pracy i po zmianie procesu**\n\n☐  Czy zaktualizowano ocenę ryzyka i poinformowano zainteresowanych pracowników?\n\n☐  Czy sprawdzono wymagane badania, szkolenia, kwalifikacje i upoważnienia?\n\n☐  Czy dostępne są instrukcje stanowiskowe i awaryjne dopasowane do rzeczywistej konfiguracji?\n\n☐  Czy przeprowadzono wymagane odbiory, kontrole, pomiary i czynności dozoru?\n\n☐  Czy zgłoszenia o zagrożeniach i usterkach są rejestrowane, analizowane i zamykane działaniami korygującymi?",
+      "image": "",
+      "file": "",
+      "link": ""
     }
   ]
 }
