@@ -175,6 +175,14 @@
       "image": "",
       "file": "",
       "link": ""
+    },
+    {
+      "id": null,
+      "question": "PRZYKŁADY BRANŻOWE I LISTA KONTROLNA - SYTUACJE AWARYJNE",
+      "answer": "**23.1. Budownictwo**\n\n- przed pracami gorącymi: uzgodnij zabezpieczenie, usuń materiały palne, zorganizuj dozór i kontrolę po zakończeniu;\n- przy pracach na wysokości: zaplanuj sposób wezwania pomocy i ewakuacji poszkodowanego; nie podejmuj improwizowanej akcji ratunkowej na wysokości;\n- przy wykopach, studniach i przestrzeniach ograniczonych: podejrzenie atmosfery niebezpiecznej oznacza zakaz wejścia bez procedury i asekuracji;\n- przy pracach z chemikaliami: dostęp do kart charakterystyki, płuczki/oczomyjki jeśli wymagane, odpowiednie środki ochrony i zestawy do awaryjnego usuwania wycieków;\n- na budowie: oznacz miejsce zbiórki, wjazd dla PSP, punkty odcięcia mediów oraz adres i sektor budowy dla dyspozytora.\n\n**23.2. Branża elektryczna**\n\n- zidentyfikuj i oznacz główne wyłączniki, rozdzielnice i strefy wysokiego napięcia;\n- nie dotykaj poszkodowanego przy kontakcie z napięciem, zanim nie zostanie bezpiecznie odłączone zasilanie;\n- utrzymuj wolny dostęp do rozdzielnic, wyłączników i gaśnic dobranych do wyposażenia;\n- uwzględnij łuki elektryczne, energię zmagazynowaną w kondensatorach/układach DC i możliwość ponownego załączenia;\n- po zdarzeniu odizoluj urządzenie przed badaniem i ponownym uruchomieniem przez osobę upoważnioną.\n\n**23.3. Budowa i konstrukcja maszyn**\n\n- przewiduj awaryjne zatrzymanie, odłączanie energii i możliwość bezpiecznego uwolnienia osoby uwięzionej;\n- stosuj procedurę lockout/tagout (LOTO) przez upoważniony personel; wyeliminuj ryzyko samoczynnego rozruchu;\n- nie otwieraj osłon i nie usuwaj zakleszczeń przy ruchu lub energii zmagazynowanej;\n- uwzględnij zagrożenia pożarowe układów hydraulicznych, smarów, chłodziw, pyłów i akumulatorów;\n- utrzymuj drożność dostępu do zaworów odcinających, gaśnic, hydrantów i wyjść.",
+      "image": "",
+      "file": "",
+      "link": ""
     }
   ]
 }
