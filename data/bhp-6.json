@@ -135,7 +135,7 @@
     {
       "id": 12,
       "question": "Jaki jest podstawowy obowiązek pracownika, który uległ wypadkowi przy pracy (jeśli stan jego zdrowia na to pozwala) lub był jego świadkiem?",
-      "image": "/img/bhp-6/wypadek.webp",
+      "image": "/img/bhp-6/wypadki.webp",
       "options": [
         "Posprzątać miejsce wypadku, aby nie wstrzymywać produkcji",
         "Niezwłocznie zawiadomić przełożonego o wypadku",
@@ -153,6 +153,18 @@
         "Zdarzenie wypadkowe w trakcie urlopu wypoczynkowego",
         "Zasłabnięcie w domu",
         "Zdarzenie nagłe, wywołane przyczyną zewnętrzną, powodujące uraz lub śmierć, mające związek z pracą"
+      ],
+      "correct": 4
+    },
+    {
+      "id": 14,
+      "question": "Ile uciśnięć klatki piersiowej i oddechów ratowniczych wykonuje się podczas resuscytacji krążeniowo-oddechowej (RKO) u osoby dorosłej?",
+      "image": "/img/bhp-6/RKO.webp",
+      "options": [
+        "15 uciśnięć na 2 oddechy",
+        "50 uciśnięć na 1 oddech",
+        "10 uciśnięć na 5 oddechów",
+        "30 uciśnięć na 2 oddechy"
       ],
       "correct": 4
     }
