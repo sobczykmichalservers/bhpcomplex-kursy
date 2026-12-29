@@ -143,6 +143,18 @@
         "Naprawić uszkodzoną maszynę we własnym zakresie"
       ],
       "correct": 2
+    },
+    {
+      "id": 13,
+      "question": "Jakie są podstawowe elementy definicji wypadku przy pracy?",
+      "image": "/img/bhp-6/niebezpieczenstwo.webp",
+      "options": [
+        "Dowolna choroba zawodowa nabyta w ciągu 10 lat",
+        "Zdarzenie wypadkowe w trakcie urlopu wypoczynkowego",
+        "Zasłabnięcie w domu",
+        "Zdarzenie nagłe, wywołane przyczyną zewnętrzną, powodujące uraz lub śmierć, mające związek z pracą"
+      ],
+      "correct": 4
     }
   ]
 }
