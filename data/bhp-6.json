@@ -83,6 +83,30 @@
         "Kwadrat o czerwonym tle z białym piktogramem."
       ],
       "correct": 1
+    },
+    {
+      "id": 8,
+      "question": "Czy środki ochrony indywidualnej powinny posiadać oznakowanie CE?",
+      "image": "/img/bhp-6/Ce.webp",
+      "options": [
+        "Nie, jest to wymagane tylko w branży spożywczej.",
+        "Tak, oznakowanie CE potwierdza spełnienie zasadniczych wymagań bezpieczeństwa UE",
+        "Tylko w przypadku hełmów ochronnych",
+        "Tylko dla pracowników tymczasowych"
+      ],
+      "correct": 2
+    },
+    {
+      "id": 9,
+      "question": "Jakie jest dopuszczalne maksymalne obciążenie przy ręcznym przenoszeniu ciężarów przez mężczyznę przy pracy stałej?",
+      "image": "",
+      "options": [
+        "20 kg",
+        "30 kg",
+        "50 kg",
+        "70 kg"
+      ],
+      "correct": 2
     }
   ]
 }
