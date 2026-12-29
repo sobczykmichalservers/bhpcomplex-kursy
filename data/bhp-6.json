@@ -47,6 +47,18 @@
         "Pracodawca."
       ],
       "correct": 3
+    },
+    {
+      "id": 5,
+      "question": "Od jakiej wartości ekspozycji na hałas (NDN) stosowanie środków ochrony słuchu jest bezwzględnie obowiązkowe?",
+      "image": "",
+      "options": [
+        "70 dB.",
+        "80 dB.",
+        "85 dB.",
+        "100 dB."
+      ],
+      "correct": 3
     }
   ]
 }
