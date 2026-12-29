@@ -215,6 +215,18 @@
         "Wyłącznie po całkowitym zatrzymaniu maszyny i odłączeniu jej od źródła zasilania (np. do konserwacji lub naprawy)"
       ],
       "correct": 4
+    },
+    {
+      "id": 19,
+      "question": "Praca na wysokości, to praca wykonywana na powierzchni znajdującej się co najmniej:",
+      "image": "",
+      "options": [
+        "0,7 m nad poziomem podłogi",
+        "1 m nad poziomem podłogi",
+        "3 m nad poziomem podłogi",
+        "5 m nad poziomem podłogi"
+      ],
+      "correct": 2
     }
   ]
 }
