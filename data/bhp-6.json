@@ -203,6 +203,18 @@
         "Do natychmiastowego zatrzymania maszyny w sytuacji zagrożenia zdrowia lub życia"
       ],
       "correct": 4
+    },
+    {
+      "id": 18,
+      "question": "Kiedy wolno zdjąć lub zdemontować osłonę zabezpieczającą elementy ruchome maszyny?",
+      "image": "",
+      "options": [
+        "Gdy utrudnia szybszą pracę",
+        "Kiedy wyrazi zgodą na to przełożony",
+        "W każdej chwili, jeśli operator ma doświadczenie",
+        "Wyłącznie po całkowitym zatrzymaniu maszyny i odłączeniu jej od źródła zasilania (np. do konserwacji lub naprawy)"
+      ],
+      "correct": 4
     }
   ]
 }
