@@ -35,6 +35,18 @@
         "Obniżenie wynagrodzenia o 50% na okres roku."
       ],
       "correct": 2
+    },
+    {
+      "id": 4,
+      "question": "Kto ma obowiązek nieodpłatnego dostarczenia pracownikowi środków ochrony indywidualnej (ŚOI)?",
+      "image": "",
+      "options": [
+        "Pracownik z własnych środków.",
+        "Urząd Pracy.",
+        "Związek zawodowy.",
+        "Pracodawca."
+      ],
+      "correct": 3
     }
   ]
 }
