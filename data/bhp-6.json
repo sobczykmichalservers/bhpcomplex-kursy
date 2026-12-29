@@ -107,6 +107,30 @@
         "70 kg"
       ],
       "correct": 2
+    },
+    {
+      "id": 10,
+      "question": "Jakie jest dopuszczalne maksymalne obciążenie przy ręcznym przenoszeniu ciężarów przez kobietę (niebędącą w ciąży) przy pracy stałej?",
+      "image": "",
+      "options": [
+        "12 kg",
+        "20 kg",
+        "25 kg",
+        "30 kg"
+      ],
+      "correct": 1
+    },
+    {
+      "id": 11,
+      "question": "Czy wolno przelewać substancje chemiczne (np. rozpuszczalniki, kwasy) do opakowań po napojach lub żywności?",
+      "image": "/img/bhp-6/w18wy1.514422.l.webp",
+      "options": [
+        "Tak, jeśli są dobrze zakręcone",
+        "Tak, pod warunkiem zapisania nazwy długopisem na nakrętce",
+        "Nie, jest to bezwzględnie zabronione",
+        "Tak, jeśli butelka stoi na dolnej półce"
+      ],
+      "correct": 3
     }
   ]
 }
