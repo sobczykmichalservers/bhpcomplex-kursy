@@ -131,6 +131,18 @@
         "Tak, jeśli butelka stoi na dolnej półce"
       ],
       "correct": 3
+    },
+    {
+      "id": 12,
+      "question": "Jaki jest podstawowy obowiązek pracownika, który uległ wypadkowi przy pracy (jeśli stan jego zdrowia na to pozwala) lub był jego świadkiem?",
+      "image": "/img/bhp-6/wypadek.webp",
+      "options": [
+        "Posprzątać miejsce wypadku, aby nie wstrzymywać produkcji",
+        "Niezwłocznie zawiadomić przełożonego o wypadku",
+        "Pójść do domu bez informowania nikogo",
+        "Naprawić uszkodzoną maszynę we własnym zakresie"
+      ],
+      "correct": 2
     }
   ]
 }
