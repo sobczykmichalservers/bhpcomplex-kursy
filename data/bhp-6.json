@@ -167,6 +167,42 @@
         "30 uciśnięć na 2 oddechy"
       ],
       "correct": 4
+    },
+    {
+      "id": 15,
+      "question": "Co należy zrobić w pierwszej kolejności po podejściu do miejsca, w którym leży nieprzytomny poszkodowany?",
+      "image": "",
+      "options": [
+        "Natychmiast rozpocząć masaż serca",
+        "Upewnić się, czy miejsce zdarzenia jest bezpieczne dla ratownika i poszkodowanego",
+        "Podać poszkodowanemu wodę do picia",
+        "Przenieść poszkodowanego na krzesło"
+      ],
+      "correct": 2
+    },
+    {
+      "id": 16,
+      "question": "Zauważysz uszkodzony przewód zasilający elektronarzędzia (przetarta izolacja). Jak należy postąpić?",
+      "image": "/img/bhp-6/elektronarzedzia.webp",
+      "options": [
+        "Owinąć uszkodzone miejsce taśmą biurową i pracować dalej",
+        "Używać narzędzia tylko w rękawicach tzw. wampirkach",
+        "Sprawdzić na innej maszynie, czy przewód nie iskrzy",
+        "Zanieść narzędzie do przełożonego lub oznaczyć jako uszkodzone i wycofać z użycia"
+      ],
+      "correct": 4
+    },
+    {
+      "id": 17,
+      "question": "Do czego służy wyłącznik bezpieczeństwa typu „grzybek” (STOP awaryjny)?",
+      "image": "/img/bhp-6/wylacznik awaryjny.webp",
+      "options": [
+        "Do normalnego wyłączania maszyny na koniec zmiany",
+        "Do wyłączania oświetlenia stanowiskowego",
+        "Do wyłączania zabezpieczeń maszyny",
+        "Do natychmiastowego zatrzymania maszyny w sytuacji zagrożenia zdrowia lub życia"
+      ],
+      "correct": 4
     }
   ]
 }
