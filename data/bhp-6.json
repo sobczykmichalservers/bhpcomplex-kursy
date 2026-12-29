@@ -59,6 +59,30 @@
         "100 dB."
       ],
       "correct": 3
+    },
+    {
+      "id": 6,
+      "question": "Co oznaczają niebieskie znaki BHP o kształcie koła (np. okulary na niebieskim tle)?",
+      "image": "",
+      "options": [
+        "Znaki zakazu.",
+        "Znaki ostrzegawcze.",
+        "Znaki nakazu.",
+        "Znaki ewakuacyjne."
+      ],
+      "correct": 3
+    },
+    {
+      "id": 7,
+      "question": "Jaki kształt i kolor mają znaki ostrzegawcze BHP?",
+      "image": "",
+      "options": [
+        "Trójkąt o żółtym tle z czarną obwódką i czarnym piktogramem.",
+        "Koło o białym tle z czerwoną obwódką i przekreśleniem.",
+        "Kwadrat o zielonym tle z białym piktogramem.",
+        "Kwadrat o czerwonym tle z białym piktogramem."
+      ],
+      "correct": 1
     }
   ]
 }
