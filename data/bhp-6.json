@@ -1,3 +1,40 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "id": 1,
+      "question": "Kto ponosi odpowiedzialność za stan bezpieczeństwa i higieny pracy w zakładzie pracy?",
+      "image": "",
+      "options": [
+        "Wyłącznie pracownik służby BHP.",
+        "Społeczny inspektor pracy.",
+        "Pracodawca.",
+        "Każdy pracownik w równym stopniu z pracodawcą."
+      ],
+      "correct": 3
+    },
+    {
+      "id": 2,
+      "question": "Z jaką częstotliwością pracownik ma obowiązek poddawać się badaniom profilaktycznym (okresowym)?",
+      "image": "",
+      "options": [
+        "Zawsze co 12 miesięcy.",
+        "W terminie wskazanym przez lekarza medycyny pracy w orzeczeniu.",
+        "Tylko po zmianie stanowiska pracy.",
+        "Co 5 lat niezależnie od rodzaju pracy."
+      ],
+      "correct": 2
+    },
+    {
+      "id": 3,
+      "question": "Jakie kary porządkowe może nałożyć pracodawca na pracownika za nieprzestrzeganie przepisów BHP lub przeciwpożarowych?",
+      "image": "",
+      "options": [
+        "Wyłącznie upomnienie ustne.",
+        "Upomnienie, naganę lub karę pieniężną.",
+        "Zawieszenie w prawach obywatelskich.",
+        "Obniżenie wynagrodzenia o 50% na okres roku."
+      ],
+      "correct": 2
+    }
+  ]
 }
