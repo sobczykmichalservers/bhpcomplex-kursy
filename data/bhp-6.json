@@ -227,6 +227,18 @@
         "5 m nad poziomem podłogi"
       ],
       "correct": 2
+    },
+    {
+      "id": 20,
+      "question": "Nr alarmowy w Polsce to:",
+      "image": "",
+      "options": [
+        "121",
+        "122",
+        "111",
+        "112"
+      ],
+      "correct": 4
     }
   ]
 }
