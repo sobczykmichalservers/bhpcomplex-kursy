@@ -21,7 +21,7 @@
     {
       "id": 3,
       "question": "Sprawdzenie systemu sygnalizacji/oświetlenia.",
-      "answer": "- Załączyć oświetlenie (pozycyjne, mijania, drogowe, kierunkowskazy) i wyjdź z kabiny - sprawdzić czy świecą,\n- Światło stop, **UWAGA!** Światło wsteczne zapala się po wrzucaniu biegu wstecznego i zwolnieniu hamulca ręcznego - poproś inspektora aby sprawdził czy się świecą.\n- Sprawdzamy klakson (manetka po lewej stronie kierownicy). \n- Po uruchomieniu urządzenia kontrolki na desce rozdzielczej powinny zgasnąć. \n- Kontrola wskaźnika ogranicznika udźwigu (prawy słupek u góry - naciśnij test i sprawdź czy wszystkie diody zapalą się)\n![](/img/wozki-specjalizowane/JCB_test%20wskaznika%20ogranicznika.webp)",
+      "answer": "- Załączyć oświetlenie (pozycyjne, mijania, drogowe, kierunkowskazy) i wyjdź z kabiny - sprawdzić czy świecą,\n- Światło stop - naciśnij pedał hamulca nożnego i poproś inspektora aby sprawdził czy światło STOP, jeżeli nie ma nikogo w pobliżu dojedź tyłem do ściany i sprawdź czy światło na nic się odbija. \n- **UWAGA!** Światło wsteczne zapala się po wrzucaniu biegu wstecznego i zwolnieniu hamulca ręcznego - poproś inspektora aby sprawdził czy się świecą.\n- Sprawdzamy klakson (manetka po lewej stronie kierownicy). \n- Po uruchomieniu urządzenia kontrolki na desce rozdzielczej powinny zgasnąć. \n- Kontrola wskaźnika ogranicznika udźwigu (prawy słupek u góry - naciśnij test i sprawdź czy wszystkie diody zapalą się)\n![](/img/wozki-specjalizowane/JCB_test%20wskaznika%20ogranicznika.webp)",
       "image": "",
       "file": "",
       "audio": "",
@@ -39,7 +39,7 @@
     {
       "id": 5,
       "question": "Sprawdzenie poprawności działania hamulca pomocniczego.",
-      "answer": "- Zaciągamy hamulec ręczny i próbujemy ruszyć do przodu, następnie do tyłu.\n- W przypadku gdy wózek ma hamulec pomocniczy, który rozłącza mechanizm jazdy – pobieramy ładunek nominalny wjeżdżamy na pochylenie (około 15%) i zaciągamy hamulec ręczny, wózek powinien się stoczyć przez około 5 - 10 min\n- Jeżeli nie dysponujemy pochyleniem, delikatnie rozpędzamy wózek i zaciągamy hamulec ręczny.",
+      "answer": "- Zaciągamy hamulec ręczny i próbujemy ruszyć do przodu, następnie do tyłu. \n- W przypadku gdy wózek ma hamulec pomocniczy, który rozłącza mechanizm jazdy – pobieramy ładunek nominalny wjeżdżamy na pochylenie (około 15%) i zaciągamy hamulec ręczny, wózek powinien się stoczyć przez około 5 - 10 min\n- Jeżeli nie dysponujemy pochyleniem, delikatnie rozpędzamy wózek i zaciągamy hamulec ręczny.",
       "image": "",
       "file": "",
       "audio": "",
