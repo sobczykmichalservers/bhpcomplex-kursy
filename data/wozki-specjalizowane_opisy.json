@@ -21,7 +21,7 @@
     {
       "id": 3,
       "question": "Sprawdzenie systemu sygnalizacji/oświetlenia.",
-      "answer": "- Załączyć oświetlenie (pozycyjne, mijania, drogowe, kierunkowskazy) i sprawdzić czy świecą,\n- Światło stop, UWAGA! Światło wsteczne zapala się po wrzucaniu biegu wstecznego i zwolnieniu hamulca ręcznego - poproś inspektora aby sprawdził czy się świecą.\n- Sprawdzamy klakson. \n- Po uruchomieniu urządzenia kontrolki na desce rozdzielczej powinny zgasnąć. \n- Kontrola wskaźnika ogranicznika udźwigu (prawy słupek u góry - naciśnij test i sprawdź czy wszystkie diody zapalą się)\n![](/img/wozki-specjalizowane/JCB_test%20wskaznika%20ogranicznika.webp)",
+      "answer": "- Załączyć oświetlenie (pozycyjne, mijania, drogowe, kierunkowskazy) i wyjdź z kabiny - sprawdzić czy świecą,\n- Światło stop, **UWAGA!** Światło wsteczne zapala się po wrzucaniu biegu wstecznego i zwolnieniu hamulca ręcznego - poproś inspektora aby sprawdził czy się świecą.\n- Sprawdzamy klakson (manetka po lewej stronie kierownicy). \n- Po uruchomieniu urządzenia kontrolki na desce rozdzielczej powinny zgasnąć. \n- Kontrola wskaźnika ogranicznika udźwigu (prawy słupek u góry - naciśnij test i sprawdź czy wszystkie diody zapalą się)\n![](/img/wozki-specjalizowane/JCB_test%20wskaznika%20ogranicznika.webp)",
       "image": "",
       "file": "",
       "audio": "",
@@ -30,7 +30,7 @@
     {
       "id": 4,
       "question": "Sprawdzenie poprawności działania hamulca zasadniczego.",
-      "answer": "- Sprawdzamy czy pedał hamulca nie wpada w podłogę, jeżeli nie to wcisnąć go wrzucić bieg do przodu/tyłu i przy wciśniętym pedale hamulca spróbuj ruszyć, urządzenie powinno stać w miejscu.\n- Rozpędzamy wózek i zdecydowanie hamujemy – po śladach hamowania oceniamy czy koło lewe i prawe równomiernie hamuje. \nPróbę wykonujemy bez ładunku do przodu i do tyłu.\n- Na koniec wykonujemy próbę hamowania z obciążeniem w kierunku do tyłu z bezpieczną prędkością !!!",
+      "answer": "- Sprawdzamy czy pedał hamulca nie wpada w podłogę, jeżeli nie to naciskamy go wrzucamy bieg do przodu/tyłu i przy wciśniętym pedale hamulca spróbuj ruszyć - [mark=yellow]urządzenie powinno stać w miejscu.[/mark]\n- Rozpędzamy wózek jadąc do przodu i zdecydowanie hamujemy – sprawdzamy ślady hamowania oceniamy czy koło lewe i prawe równomiernie hamuje. \nPróbę wykonujemy bez ładunku kierunku przodu, następnie do tyłu.\n- [mark=yellow]Na koniec wykonujemy próbę hamowania z obciążeniem nominalnym w kierunku  tyłu z bezpieczną prędkością !!![/mark]",
       "image": "",
       "file": "",
       "audio": "",
@@ -39,7 +39,7 @@
     {
       "id": 5,
       "question": "Sprawdzenie poprawności działania hamulca pomocniczego.",
-      "answer": "- Zaciągamy hamulec ręczny i próbować ruszyć do przodu / tyłu.\n- W przypadku gdy wózek ma hamulec pomocniczy, który rozłącza mechanizm jazdy – pobieramy ładunek nominalny wjeżdżamy na pochylenie (około 15%) i zaciągamy hamulec ręczny, wózek powinien się stoczyć przez około 5 - 10 min\n- Delikatnie rozpędzamy wózek i zaciągamy hamulec ręczny.",
+      "answer": "- Zaciągamy hamulec ręczny i próbujemy ruszyć do przodu, następnie do tyłu.\n- W przypadku gdy wózek ma hamulec pomocniczy, który rozłącza mechanizm jazdy – pobieramy ładunek nominalny wjeżdżamy na pochylenie (około 15%) i zaciągamy hamulec ręczny, wózek powinien się stoczyć przez około 5 - 10 min\n- Jeżeli nie dysponujemy pochyleniem, delikatnie rozpędzamy wózek i zaciągamy hamulec ręczny.",
       "image": "",
       "file": "",
       "audio": "",
@@ -48,7 +48,7 @@
     {
       "id": 6,
       "question": "Ocena stanu ogumienia i kół.",
-      "answer": "- Sprawdzić czy felga nie jest zdeformowana, czy nie ma pęknięć, czy nie jest nadmiernie skorodowana. Skontroluj kompletność śrub mocujących oraz czy nie są poluzowane oraz zabezpieczania wentla przed mechanicznym uszkodzeniem.\n- Sprawdzić stan ogumienia – czy nie ma widocznych uszkodzeń: nadmierne wytarcie, wbite ciała obce np. śruby, gwoździe, nacięcia na powierzchni bocznej, wybrzuszenia widoczne przetarcia i kordy.\n- Opony pneumatyczne – zużycie do wypustek kontrolnych jeżeli są, oraz kontrola ciśnienia, min wysokość bieżnika około 1,6 mm.",
+      "answer": "- Sprawdzamy czy felga nie uszkodzona, np. zdeformowana, czy nie ma pęknięć, czy nie jest nadmiernie skorodowana. Sprawdzamy kompletność śrub mocujących oraz czy nie są poluzowane. Sprawdzamy stan zabezpieczania wentla przed mechanicznym uszkodzeniem.\n- Sprawdzamy stan ogumienia – czy nie ma widocznych uszkodzeń:\n    - nadmierne wytarcie, \n    - wbite ciała obce np. śruby, gwoździe, \n    - nacięcia na powierzchni bocznej, \n    - wybrzuszenia \n    - widoczne przetarcia i kordy.\n- Min wysokość bieżnika około[mark=yellow] 1,6 mm[/mark].\n- Kontrola ciśnienia - wartość ciśnienia podana jest w instrukcji i zależy od rodzaju ogumienia i typu maszyny",
       "image": "",
       "file": "",
       "audio": "",
@@ -57,7 +57,7 @@
     {
       "id": 7,
       "question": "Ocena stanu kabiny.",
-      "answer": "Sprawdzenie zamocowania kabiny do podwozia, kontrola połączeń spawanych, sprawdzenie czy nie ma pęknięć deformacji na konstrukcji kabiny, uszkodzenia mechaniczne kraty zabezpieczającej na dachu, kontrola zamka w drzwiach, ocena szyb.",
+      "answer": "- Sprawdzamy zamocowania kabiny do podwozia (połączenia śrubowe), \n- Wizualna ocena połączeń spawanych, sprawdzenie czy nie ma pęknięć deformacji na konstrukcji kabiny,\n- Sprawdzamy stan kraty zabezpieczającej na dachu, \n- Kontrola zamka w drzwiach, \n- Ocena stanu szyb.\n\n**PAMIĘTAJ !** \n\nKabina wózka pełni funkcję ochronną w przypadku utraty stateczności urządzenia i przewrócenia.",
       "image": "",
       "file": "",
       "audio": "",
@@ -75,7 +75,7 @@
     {
       "id": 9,
       "question": "Sprawdzenie poprawności działania układu sterowania.",
-      "answer": "- Sprawdzamy czy:\n    - Oznakowania dźwigni (piktogramy) odpowiadając im rzeczywiste ruchy.\n    - Po zwolnieniu dźwignie same wracają do pozycji  neutralnej i układ podnoszenia zatrzymuje się. \n- Sprawdzenie czy układ podnoszenia działa płynnie, nie ma skokowego działania.\n- Kontrola układu kierowniczego oraz zmiany trybu jazdy (budowlany, drogowy, krab)",
+      "answer": "- Sprawdzamy zgodność oznakowania dźwigni sterujących (piktogramy znajdujące się na szybie) z rzeczywistymi ruchami urządzenia.\n- Po zwolnieniu dźwignie same wracają do pozycji  neutralnej i układ podnoszenia zatrzymuje się. \n- Układ podnoszenia powinien działać płynnie.\n- Sprawdzamy układ kierowniczy oraz zmiany trybu jazdy (budowlany, drogowy, krab)",
       "image": "",
       "file": "",
       "audio": "",
@@ -84,8 +84,8 @@
     {
       "id": 10,
       "question": "Sprawdzenie stanu wideł, elementów chwytających, osprzętu roboczego.",
-      "answer": "- Sprawdzenie połączeń spawanych przy widłach, kontrola zamocowania wideł na karetce, zabezpieczenia przed przesunięciem.\n- Max zużycie (wytarcie) wideł to 10% grubości nominalnej ale nie więcej niż 5 mm. Pomiaru dokonujemy około 10 - 15 cm od czoła wideł.\n- Na bocznej części wideł nabita cecha np. 1500x500 – oznacza to, że jedna widła może podnieść 1500 kg przy środku ciężkości 500 mm od czoła wideł. \n- Rozgięcie wideł max 3°\n- Nożycowatość wideł – 3% długości wideł",
-      "image": "",
+      "answer": "- Sprawdzenie połączeń spawanych przy widłach, kontrola zamocowania wideł na karetce, zabezpieczenia przed przesunięciem.\n- [mark=yellow]Max zużycie (wytarcie) wideł to 10% grubości nominalnej ale nie więcej niż 5 mm. Pomiaru dokonujemy około 10 - 15 cm od czoła wideł.[/mark]\n\n- Na bocznej części wideł nabita cecha np. 1500x500 – oznacza to, że jedna widła może podnieść 1500 kg przy środku ciężkości 500 mm od czoła wideł. \n- Rozgięcie wideł max 3°.\n- Nożycowatość wideł – 3% długości wideł.",
+      "image": "/img/wozki-specjalizowane/nożycowatość .webp",
       "file": "",
       "audio": "",
       "link": ""
