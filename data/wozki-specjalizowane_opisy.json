@@ -66,8 +66,8 @@
     {
       "id": 8,
       "question": "Ocena stanu układu hydraulicznego.",
-      "answer": "- **Ocena wzrokowa:** stan oleju hydraulicznego, stan przewodów i złączy hydraulicznych, wycieków zewnętrznych oleju hydraulicznego przy siłownikach, na złączach.\n- **Próba szczelności układu hydraulicznego**: ma na celu sprawdzenie czy są przecieki wewnętrzne – podnosimy ładunek nominalny na wysokość taką aby wszystkie siłowniki były co najmniej 10cm wysunięte. Wyłączamy wózek – ładunek nie może opaść więcej niż  _15cm w pionie przez 10min._\n\n- **Rodzaje zaworów w układzie hydraulicznym:**\n    - **rozdzielacz** – zawór służący do kierowania oleju na określone odbiorniki np. mechanizm podnoszenia, przesów / wychylenie wideł, układ skręcania kołami, \n    - **przelewowy** – zabezpiecza przed przeciążeniem urządzenia, jego sprawdzenie polega na doprowadzeniu dowolnego siłownika do skrajnego położenia i przytrzymaniu dalej dźwigni rozdzielacza – słychać charakterystyczne syczenie przelewanego oleju do zbiornika, świadczy to o poprawnym działaniu zaworu\n    - **zawór zwrotny sterowany tzw. zamek hydrauliczny** - Podnieść i wysunąć ramię, wyłączyć wózek i rozdzielaczem sterować ruch w dół i od siebie – ramię nie powinno opaść a widły wychylić się do przodu.",
-      "image": "/img/wozki-specjalizowane/próba szczelności teleskop.webp",
+      "answer": "- **Ocena wzrokowa:** stan oleju hydraulicznego, stan przewodów i złączy hydraulicznych, wycieków zewnętrznych oleju hydraulicznego przy siłownikach, na złączach.\n- **Próba szczelności układu hydraulicznego**: ma na celu sprawdzenie czy są przecieki wewnętrzne – podnosimy ładunek nominalny na wysokość taką aby wszystkie siłowniki były co najmniej 10cm wysunięte. Wyłączamy wózek – ładunek nie może opaść więcej niż  _15cm w pionie przez 10min._\n\n![](/img/wozki-specjalizowane/próba%20szczelności%20teleskop.webp)\n\n- **Rodzaje zaworów w układzie hydraulicznym:**\n    - **rozdzielacz** – zawór służący do kierowania oleju na określone odbiorniki np. mechanizm podnoszenia, przesów / wychylenie wideł, układ skręcania kołami, \n    - **przelewowy** – zabezpiecza przed przeciążeniem urządzenia, jego sprawdzenie polega na doprowadzeniu dowolnego siłownika do skrajnego położenia i przytrzymaniu dalej dźwigni rozdzielacza – słychać charakterystyczne syczenie przelewanego oleju do zbiornika, świadczy to o poprawnym działaniu zaworu\n    - **zawór zwrotny sterowany tzw. zamek hydrauliczny** - Podnieść i wysunąć ramię, wyłączyć wózek i rozdzielaczem sterować ruch w dół i od siebie – ramię nie powinno opaść a widły wychylić się do przodu.",
+      "image": "",
       "file": "",
       "audio": "",
       "link": ""
@@ -84,8 +84,8 @@
     {
       "id": 10,
       "question": "Sprawdzenie stanu wideł, elementów chwytających, osprzętu roboczego.",
-      "answer": "- Sprawdzenie połączeń spawanych przy widłach, kontrola zamocowania wideł na karetce, zabezpieczenia przed przesunięciem.\n- [mark=yellow]Max zużycie (wytarcie) wideł to 10% grubości nominalnej ale nie więcej niż 5 mm. Pomiaru dokonujemy około 10 - 15 cm od czoła wideł.[/mark]\n\n![](/img/wozki-specjalizowane/zuzycie%20widel.webp)\n\n- Na bocznej części wideł nabita jest cecha np. 1500x500 – oznacza to, że jedna widła może podnieść ciężar 1500 kg o środku ciężkości 500 mm od czoła wideł. \n- Rozgięcie wideł max 3°.\n\n- Nożycowatość wideł – 3% długości wideł.",
-      "image": "/img/wozki-specjalizowane/nożycowatość .webp",
+      "answer": "- Sprawdzenie połączeń spawanych przy widłach, kontrola zamocowania wideł na karetce, zabezpieczenia przed przesunięciem.\n- [mark=yellow]Max zużycie (wytarcie) wideł to 10% grubości nominalnej ale nie więcej niż 5 mm. Pomiaru dokonujemy około 10 - 15 cm od czoła wideł.[/mark]\n\n![](/img/wozki-specjalizowane/zuzycie%20widel.webp)\n\n- Na bocznej części wideł nabita jest cecha np. 1500x500 – oznacza to, że jedna widła może podnieść ciężar 1500 kg o środku ciężkości 500 mm od czoła wideł. \n- Rozgięcie wideł max 3°.\n- Nożycowatość wideł – 3% długości wideł.\n\n![](/img/wozki-specjalizowane/nożycowatość%20.webp)",
+      "image": "",
       "file": "",
       "audio": "",
       "link": ""
